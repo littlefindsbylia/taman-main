@@ -1,11 +1,11 @@
 {
- "versi": 1,
+ "versi": 1796731169793,
  "dibuat": "2026-12-08",
  "tautan": {
   "instagram": "https://instagram.com/littlefindsbylia",
   "lynk": "https://lynk.id/kap29"
  },
- "uji": null,
+ "uji": "544f3b28b2",
  "tema": [
   {
    "id": "buah",
@@ -56,7 +56,28 @@
    "beli": "",
    "cetak": "",
    "suara": false,
-   "kunci": []
+   "kunci": [
+    {
+     "s": "sKH1wS0y3FqzWb9L7GU7uA==",
+     "i": "VCGzlwWB3kTjb6fU",
+     "d": "IxaHgjmSHwkz7IElPmSRP2UdI0+MKqFOZGKNCyTVbSkBDMAgfCW841RW8zBFO8Ai"
+    },
+    {
+     "s": "pC8DD1hljWphXqI+S6NfOA==",
+     "i": "ntl7o8YBJ6DhmaUv",
+     "d": "SAA9h1Emr0zPd/EWt94GX8ftENT8Uo2XQ3UAxheRMzAUTnJ+vX0nf08vJVc22yD2"
+    },
+    {
+     "s": "z0Fwyh7k7Q0RUGPtfMPMtA==",
+     "i": "luLpmgUSdxPm1S1v",
+     "d": "jPvAT6DrPHjnSVCcwmZED7QNfgZDsbaZCOLsiYDrtOFIfALgVkM9NkDJbBaDld5r"
+    },
+    {
+     "s": "OLvKxH/HZ3MQn/frgt0MHQ==",
+     "i": "yfn5LSztulVv4DJN",
+     "d": "LZQVOD7ya+Mg+TktiuQK8F2jl/HLj/dvCsxTVjWMfIq5sQkleTV/4bzqF/Z3JsCQ"
+    }
+   ]
   },
   {
    "id": "kendaraan",
@@ -82,7 +103,28 @@
    "beli": "",
    "cetak": "",
    "suara": false,
-   "kunci": []
+   "kunci": [
+    {
+     "s": "6pIAXr12K1aee1Sqr6gYiA==",
+     "i": "5ByiKeu0J1EOBmrv",
+     "d": "zcrA3DG6ooFz4ENAT4vpvtksTCGHD/Vqb1Sa21/IDJlt/dmRkV7elt84rCn6N9Nd"
+    },
+    {
+     "s": "twhT7H5f0un005GXHbfPSA==",
+     "i": "JzmC7DmMK/UBuQFq",
+     "d": "QLq5WusKicxnMP2SvJUgjEdDaPdX5OUwFsmOUd37mwqATCT4VibX28REEqVAYu0v"
+    },
+    {
+     "s": "7iDdKczYK3bhR0OQuwDvyg==",
+     "i": "FNuRo7AIfvVQkvt3",
+     "d": "BPkuS8CKras26mxViG60W/CwR5DWSYtnShMqqPKQBeE3ruj0N8YPayFkSZ5pVA6d"
+    },
+    {
+     "s": "T4T0P04LTAolHyktAmKYDA==",
+     "i": "4d6BLG8nKJ5xBnHN",
+     "d": "HgENLaBuI1q29KRL2ZZqFWl5kflfzBL2+B0fqgaslbLhl3M1XmdyCFCrywjwMpZ8"
+    }
+   ]
   },
   {
    "id": "profesi",
@@ -105,7 +147,28 @@
    "beli": "",
    "cetak": "",
    "suara": false,
-   "kunci": []
+   "kunci": [
+    {
+     "s": "YMrJHwyC+HtkoLzhycKFpw==",
+     "i": "38w3EaWJSYkF2vsQ",
+     "d": "OPz3CJCL9RihI2/PSegvonQck7x8KCJBeABbPA6LrDkMMOdVI4wrLseriHQGfMNm"
+    },
+    {
+     "s": "L0KBu0XrGX4dHIgAGx0StA==",
+     "i": "ReJCr/uGy9K6SMk1",
+     "d": "i3Yu/CZM58SSN/2M0JpyqpAYWMcn8hSeQTO44NPgI4cD1iLKndeDwVBPsDQOlgrO"
+    },
+    {
+     "s": "0zpDRQcvDSsnIRxJeT/qhw==",
+     "i": "H9UBYkWBPnaRAhy/",
+     "d": "Fo7oLpxH1Rn7O6h0uYSwSIxy0quFHOmBqNjJUIpB5aM6Fa2hsxtxIpAe7a/1C6PV"
+    },
+    {
+     "s": "qDtVHDrZStTbhRku7nMYvQ==",
+     "i": "pfUBj1x+fFqdrArZ",
+     "d": "6ejXYeRBg3JekuyuAmcLCa0A+26yFtIlYySyG80bDKpccQTwyFXw6FqfCPttipD8"
+    }
+   ]
   },
   {
    "id": "warna_bentuk",
@@ -129,7 +192,28 @@
    "beli": "",
    "cetak": "",
    "suara": false,
-   "kunci": []
+   "kunci": [
+    {
+     "s": "GDAGo6Sx8JnSMDOJJnUN7g==",
+     "i": "YXuKF7Rc4/c/EXh0",
+     "d": "XplZORsuMT0YlJw4kKQYkLuqNUT7pkfOnZIV4igxSfzypOLSeyqlYiWdIxEkzrxm"
+    },
+    {
+     "s": "v3cvIhVO4n48Byf3bXX0Uw==",
+     "i": "QJ1PpnuznhKpm3oa",
+     "d": "mzA9j9N8ByXuF6vzu1h0RQPSSFZU83PzRh6gFxUGkW55twoi0kULMrdyqQ6UgX0V"
+    },
+    {
+     "s": "LPV+jFQDjPz9ez0Mv4R4Tg==",
+     "i": "Pwdf3/EhC1kn1KFr",
+     "d": "sZodwJrM0WsXlmGqQ+N5Q/lENkGBJgYuJ5cYFBEJkiujJXvAkp7x11OCgrCMVnBI"
+    },
+    {
+     "s": "GIf8ENh2NrZKnmHPEW5gxA==",
+     "i": "qQQRjg4RqQqrSD1f",
+     "d": "AbcP9n2+zQVDw3hcChuwRqNNu7FehCq+R4IxhWM+XXtGQChSxO+uuuKTA6qvJqoE"
+    }
+   ]
   },
   {
    "id": "angka",
@@ -152,7 +236,28 @@
    "beli": "",
    "cetak": "",
    "suara": false,
-   "kunci": []
+   "kunci": [
+    {
+     "s": "iD+IHDIh8aSid/y2bxKktg==",
+     "i": "jsdT9yY/CwvZZ5GH",
+     "d": "Kr//YLd8/+EVX/ieDD+ykaY0+I2EynvD1fD2wHKg05FmgFPn5lVyqJdGe1G/JOUo"
+    },
+    {
+     "s": "8/oQjwJcdDenkFoBacal2Q==",
+     "i": "1aLWcDW4PVt57JIM",
+     "d": "dHo2S7e0HHb7ovvGp6xuND2ayKUokAKU27AFn2eBFoUsyTd/yS/x8jKJNwOsTApI"
+    },
+    {
+     "s": "PBASa5OIFSpygiUugnQhbw==",
+     "i": "TmAXwuXt4cerLe7W",
+     "d": "KVoxIbbhCnpjtg3osEWGhEhTC/sl49Khl2nlqzz7kTCNMy9U4QU7iA3RVaq37frH"
+    },
+    {
+     "s": "cZ04dErEEfZPuL3HmXj8xA==",
+     "i": "SwApgQDp/c+S0OXj",
+     "d": "ret1YgBiOiZXK/EVug0QL6nlty5g6qmRS2SyfUQuJRyg0wmZlEMEOLR2T0pjjEMJ"
+    }
+   ]
   },
   {
    "id": "ktt_uang",
@@ -173,7 +278,38 @@
    "beli": "",
    "cetak": "",
    "suara": false,
-   "kunci": []
+   "kunci": [
+    {
+     "s": "MBhfBifjJSEGj7kTB360+Q==",
+     "i": "3Pyj9/GsvPMl+ak7",
+     "d": "NOP+eH537hBx9NxN5KbADbiHDbov1zRLibpt7JD/WWV2bPgRpjTjnEVMA56H0/Au"
+    },
+    {
+     "s": "OW9DOaw5j5Qwvg4dbzW1nw==",
+     "i": "qyTr7I2T972gh9+x",
+     "d": "F3BBczO74NgpsxrbNfu4zncON7+C5Ep87DyMhB+kdkJQAmxam06HuCF/T4bba3JW"
+    },
+    {
+     "s": "VrAPIuoQ2bFP1ghuBJMP3w==",
+     "i": "2DlVTTbhbZuTwRXo",
+     "d": "KdOIMCrXPq0ShDd7p+EEzH5lDsfa15VNXRuU8j0gGNDHsCsvWv9A7C9obunoM7AI"
+    },
+    {
+     "s": "HZQkSTtsna5hjE94KlOSuA==",
+     "i": "YL5UaAaDTNFuAO3G",
+     "d": "MeGgZrvJ9rdrFHR9PU7hdbhgTWCtoPv8aFyILGG1GHbEFLszKj7ChSIZSmW5P7Vh"
+    },
+    {
+     "s": "awRuCqAzD3JdSiJwF1/9CQ==",
+     "i": "cKnLdasLdVHZg5Rh",
+     "d": "2AsFMSWQBYXCvtCENyRhFc4F5+hDaUg4DcqZmpfdw5BQ4OD/oD9On9KN8JF4+XDU"
+    },
+    {
+     "s": "PZCSZGBoRWr6reZHrzsqLg==",
+     "i": "riEAzyoC+uZrO20W",
+     "d": "Gc2Psn51zcNGnRD7yiMYLQLB/Nl1xYTcsP4RNczp0/I0EmGlVQbwKVFiFmuxDsVh"
+    }
+   ]
   }
  ]
 }
