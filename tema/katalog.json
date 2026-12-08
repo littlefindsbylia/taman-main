@@ -1,0 +1,179 @@
+{
+ "versi": 1,
+ "dibuat": "2026-12-08",
+ "tautan": {
+  "instagram": "https://instagram.com/littlefindsbylia",
+  "lynk": "https://lynk.id/kap29"
+ },
+ "uji": null,
+ "tema": [
+  {
+   "id": "buah",
+   "nama": "Buah & Sayur",
+   "rak": "umum",
+   "warna": [
+    "#E8574B",
+    "#FFB36B"
+   ],
+   "ikon": "apel",
+   "gratis": true,
+   "permainan": [
+    "pasangan",
+    "bayangan",
+    "siapa",
+    "dengar",
+    "kelompok",
+    "puzzle",
+    "hitung",
+    "tangkap",
+    "balon"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false
+  },
+  {
+   "id": "hewan",
+   "nama": "Hewan",
+   "rak": "umum",
+   "warna": [
+    "#2E9E5B",
+    "#9BE08F"
+   ],
+   "ikon": "singa",
+   "gratis": false,
+   "permainan": [
+    "pasangan",
+    "bayangan",
+    "siapa",
+    "dengar",
+    "kelompok",
+    "puzzle",
+    "hitung",
+    "tangkap",
+    "balon"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "kunci": []
+  },
+  {
+   "id": "kendaraan",
+   "nama": "Kendaraan",
+   "rak": "umum",
+   "warna": [
+    "#2F6FD6",
+    "#8CC4FF"
+   ],
+   "ikon": "mobil",
+   "gratis": false,
+   "permainan": [
+    "pasangan",
+    "bayangan",
+    "siapa",
+    "dengar",
+    "kelompok",
+    "puzzle",
+    "hitung",
+    "tangkap",
+    "balon"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "kunci": []
+  },
+  {
+   "id": "profesi",
+   "nama": "Profesi",
+   "rak": "umum",
+   "warna": [
+    "#E08A1E",
+    "#FFD27A"
+   ],
+   "ikon": "dokter",
+   "gratis": false,
+   "permainan": [
+    "pasangan",
+    "bayangan",
+    "siapa",
+    "dengar",
+    "kelompok",
+    "puzzle"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "kunci": []
+  },
+  {
+   "id": "warna_bentuk",
+   "nama": "Warna & Bentuk",
+   "rak": "umum",
+   "warna": [
+    "#8E44C9",
+    "#F29BD4"
+   ],
+   "ikon": "aset/ikon-bentuk.svg",
+   "gratis": false,
+   "permainan": [
+    "pasangan",
+    "bayangan",
+    "dengar",
+    "kelompok",
+    "puzzle",
+    "tangkap",
+    "balon"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "kunci": []
+  },
+  {
+   "id": "angka",
+   "nama": "Angka 1–10",
+   "rak": "umum",
+   "warna": [
+    "#0E9AA7",
+    "#7FE3D9"
+   ],
+   "ikon": "aset/ikon-angka.svg",
+   "gratis": false,
+   "permainan": [
+    "dengar",
+    "pasangan",
+    "hitung",
+    "layangan",
+    "balon",
+    "puzzle"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "kunci": []
+  },
+  {
+   "id": "ktt_uang",
+   "nama": "Belajar Uang",
+   "rak": "ktt",
+   "warna": [
+    "#C2702E",
+    "#FFD08A"
+   ],
+   "ikon": "aset/warga/pak_rt.webp",
+   "gratis": false,
+   "permainan": [
+    "warung",
+    "kelompok",
+    "pasangan",
+    "siapa"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "kunci": []
+  }
+ ]
+}
