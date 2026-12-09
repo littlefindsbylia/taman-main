@@ -18,7 +18,7 @@
       const p = TM.kosongkan(api.panggung);
       teksSoal(api, s.soal);
       if (s.tampil) p.appendChild(s.tampil);
-      if (s.ulang) p.appendChild(el('button', { class: 'tombol-dengar', teks: '🔊 Dengar lagi', onclick: () => TM.ucap(s.ucap, s.itemUcap) }));
+      if (s.ulang) p.appendChild(el('button', { class: 'tombol-dengar', teks: '🔊 Dengar lagi', onclick: () => TM.ucap(s.kata || s.ucap, s.itemUcap) }));
       const kol = s.opsi.length <= 3 ? 'k3' : s.opsi.length === 4 ? 'k2' : 'k3';
       const g = el('div', { class: 'pilihan ' + kol });
       s.opsi.forEach(o => {
@@ -26,16 +26,16 @@
         b.addEventListener('click', () => {
           if (kunci || b.classList.contains('redup')) return;
           if (o === s.benar) {
-            kunci = true; b.classList.add('benar'); TM.puji(o);
+            kunci = true; b.classList.add('benar'); TM.puji();
             g.querySelectorAll('.opsi').forEach(x => { if (x !== b) x.classList.add('redup'); });
-            if (s.saatBenar) s.saatBenar();
-            setTimeout(() => { kunci = false; i++; putaran(); }, 1100);
+            const ucapBenar = s.saatBenar ? s.saatBenar() : null;
+            Promise.all([TM.tunggu(1100), Promise.resolve(ucapBenar)]).then(() => { kunci = false; i++; putaran(); });
           } else { salah++; b.classList.add('salah', 'redup'); TM.semangati(); }
         });
         g.appendChild(b);
       });
       p.appendChild(g);
-      if (s.ucap) setTimeout(() => TM.pakrt(s.bicara || s.soal, { lafal: s.ucap, item: s.itemUcap, pose: 'tunjuk', lama: 3500 }), 250);
+      if (s.ucap || s.kata) setTimeout(() => TM.pakrt(s.bicara || s.soal, { lafal: s.ucap || s.kata, kata: s.kata, item: s.itemUcap, pose: 'tunjuk', lama: 3500 }), 250);
     }
     putaran();
   };
@@ -92,7 +92,7 @@
         const b = urut[i];
         const tampil = el('div', { class: 'besar bayang' }, TM.img(TM.gambar(b)));
         return { soal: 'Bayangan siapa ini?', ucap: 'Ini bayangan siapa, ya?', tampil, benar: b, opsi: pengecoh(daftar, b, api.mudah ? 3 : 4),
-          saatBenar: () => { tampil.classList.remove('bayang'); TM.ucap(b.nama, b); } };
+          saatBenar: () => { tampil.classList.remove('bayang'); return TM.ucap(b.nama, b); } };
       } });
     }
   };
@@ -105,7 +105,7 @@
       TM.kuis(api, { jumlah: n, buat: i => {
         const b = urut[i];
         const kartu = el('div', { class: 'kotak', gaya: 'width:min(92vw,520px);margin-bottom:12px;font-size:22px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.15)' }, b.petunjuk);
-        return { soal: 'Siapa aku?', tampil: kartu, ucap: b.petunjuk + ' Siapa aku?', bicara: 'Dengarkan petunjuknya, ya!', ulang: true,
+        return { soal: 'Siapa aku?', tampil: kartu, kata: b.petunjuk + ' Siapa aku?', bicara: 'Dengarkan petunjuknya, ya!', ulang: true,
           benar: b, opsi: pengecoh(api.tema.item, b, api.mudah ? 3 : 4), saatBenar: () => TM.ucap('Aku ' + b.nama + '!', b) };
       } });
     }
@@ -118,7 +118,7 @@
       const daftar = butirGambar(api.tema), n = api.mudah ? 5 : 8, urut = urutanAcak(daftar, n);
       TM.kuis(api, { jumlah: n, buat: i => {
         const b = urut[i], aw = (api.tema.opsi && api.tema.opsi.awalan) || '';
-        return { soal: 'Mana ' + aw + b.nama + '?', ucap: 'Mana ' + aw + b.nama + '?', itemUcap: b, ulang: true, benar: b,
+        return { soal: 'Mana ' + aw + b.nama + '?', kata: 'Mana ' + aw + b.nama + '?', itemUcap: b, ulang: true, benar: b,
           opsi: pengecoh(daftar, b, api.mudah ? 4 : 6) };
       } });
     }

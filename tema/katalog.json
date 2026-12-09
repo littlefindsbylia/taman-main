@@ -3,7 +3,8 @@
  "dibuat": "2026-12-08",
  "tautan": {
   "instagram": "https://instagram.com/littlefindsbylia",
-  "lynk": "https://lynk.id/kap29"
+  "lynk": "https://lynk.id/kap29",
+  "induk": ""
  },
  "uji": "544f3b28b2",
  "tema": [
@@ -310,6 +311,366 @@
      "d": "Gc2Psn51zcNGnRD7yiMYLQLB/Nl1xYTcsP4RNczp0/I0EmGlVQbwKVFiFmuxDsVh"
     }
    ]
+  },
+  {
+   "id": "labirin",
+   "nama": "Labirin Pak RT",
+   "rak": "belajar",
+   "warna": [
+    "#1F8A70",
+    "#8EE4C2"
+   ],
+   "ikon": "ikan",
+   "gratis": true,
+   "permainan": [
+    "labirin"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "dunia": 2,
+   "mesin": "labirin"
+  },
+  {
+   "id": "cari",
+   "nama": "Cari Pak RT",
+   "rak": "bebas",
+   "warna": [
+    "#3E8E41",
+    "#B5E48C"
+   ],
+   "ikon": "aset/warga/pak_rt.webp",
+   "gratis": false,
+   "permainan": [
+    "cari"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "dunia": 2,
+   "mesin": "cari",
+   "kunci": []
+  },
+  {
+   "id": "pancing",
+   "nama": "Kolam Pancing",
+   "rak": "bebas",
+   "warna": [
+    "#1E6FA8",
+    "#8FD3F4"
+   ],
+   "ikon": "pancing",
+   "gratis": false,
+   "permainan": [
+    "pancing"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "dunia": 2,
+   "mesin": "pancing",
+   "kunci": []
+  },
+  {
+   "id": "gelembung",
+   "nama": "Gelembung & Kembang Api",
+   "rak": "bebas",
+   "warna": [
+    "#5B5FC7",
+    "#B7B9F5"
+   ],
+   "ikon": "gelembung",
+   "gratis": false,
+   "permainan": [
+    "gelembung"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "dunia": 2,
+   "mesin": "gelembung",
+   "kunci": []
+  },
+  {
+   "id": "pola",
+   "nama": "Pola & Urutan",
+   "rak": "belajar",
+   "warna": [
+    "#B7410E",
+    "#FFB385"
+   ],
+   "ikon": "kilau",
+   "gratis": false,
+   "permainan": [
+    "pola"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "dunia": 2,
+   "mesin": "pola",
+   "kunci": []
+  },
+  {
+   "id": "susunkata",
+   "nama": "Susun Kata",
+   "rak": "belajar",
+   "warna": [
+    "#2D6A9F",
+    "#9CCBF0"
+   ],
+   "ikon": "buku",
+   "gratis": false,
+   "permainan": [
+    "susunkata"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "dunia": 2,
+   "mesin": "susunkata",
+   "kunci": []
+  },
+  {
+   "id": "musik",
+   "nama": "Musik Kos",
+   "rak": "bebas",
+   "warna": [
+    "#A23B72",
+    "#F7A8D8"
+   ],
+   "ikon": "keyboard",
+   "gratis": false,
+   "permainan": [
+    "musik"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "dunia": 2,
+   "mesin": "musik",
+   "kunci": []
+  },
+  {
+   "id": "tempel",
+   "nama": "Tempel Stiker",
+   "rak": "bebas",
+   "warna": [
+    "#E0A100",
+    "#FFE38A"
+   ],
+   "ikon": "kilau",
+   "gratis": false,
+   "permainan": [
+    "tempel"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "dunia": 2,
+   "mesin": "tempel",
+   "kunci": []
+  },
+  {
+   "id": "mewarnai",
+   "nama": "Mewarnai",
+   "rak": "bebas",
+   "warna": [
+    "#D9480F",
+    "#FFC078"
+   ],
+   "ikon": "palet",
+   "gratis": true,
+   "permainan": [
+    "mewarnai"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "dunia": 3,
+   "mesin": "mewarnai"
+  },
+  {
+   "id": "dandani",
+   "nama": "Dandani Pak RT",
+   "rak": "bebas",
+   "warna": [
+    "#7B2CBF",
+    "#D0A8F5"
+   ],
+   "ikon": "topi_tinggi",
+   "gratis": false,
+   "permainan": [
+    "dandani"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "dunia": 3,
+   "mesin": "dandani",
+   "kunci": []
+  },
+  {
+   "id": "rawat",
+   "nama": "Rawat Pak RT",
+   "rak": "bebas",
+   "warna": [
+    "#E8590C",
+    "#FFD8A8"
+   ],
+   "ikon": "benang",
+   "gratis": false,
+   "permainan": [
+    "rawat"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "dunia": 3,
+   "mesin": "rawat",
+   "kunci": []
+  },
+  {
+   "id": "dapur",
+   "nama": "Dapur Bu Sigap",
+   "rak": "belajar",
+   "warna": [
+    "#C92A2A",
+    "#FFA8A8"
+   ],
+   "ikon": "wajan",
+   "gratis": false,
+   "permainan": [
+    "dapur"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "dunia": 3,
+   "mesin": "dapur",
+   "kunci": []
+  },
+  {
+   "id": "dapurbebas",
+   "nama": "Dapur Bebas",
+   "rak": "bebas",
+   "warna": [
+    "#F08C00",
+    "#FFE066"
+   ],
+   "ikon": "burger",
+   "gratis": false,
+   "permainan": [
+    "dapurbebas"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "dunia": 3,
+   "mesin": "dapurbebas",
+   "kunci": []
+  },
+  {
+   "id": "mandikan",
+   "nama": "Mandikan Hewan",
+   "rak": "bebas",
+   "warna": [
+    "#1971C2",
+    "#A5D8FF"
+   ],
+   "ikon": "bak_mandi",
+   "gratis": false,
+   "permainan": [
+    "mandikan"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "dunia": 3,
+   "mesin": "mandikan",
+   "kunci": []
+  },
+  {
+   "id": "jejak",
+   "nama": "Jejak Huruf & Angka",
+   "rak": "belajar",
+   "warna": [
+    "#2B8A3E",
+    "#B2F2BB"
+   ],
+   "ikon": "pensil",
+   "gratis": false,
+   "permainan": [
+    "jejak"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "dunia": 3,
+   "mesin": "jejak",
+   "kunci": []
+  },
+  {
+   "id": "jam",
+   "nama": "Jam Pak RT",
+   "rak": "belajar",
+   "warna": [
+    "#5F3DC4",
+    "#D0BFFF"
+   ],
+   "ikon": "jam_weker",
+   "gratis": false,
+   "permainan": [
+    "jam"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "dunia": 3,
+   "mesin": "jam",
+   "kunci": []
+  },
+  {
+   "id": "berpakaian",
+   "nama": "Berpakaian",
+   "rak": "belajar",
+   "warna": [
+    "#0B7285",
+    "#99E9F2"
+   ],
+   "ikon": "mantel",
+   "gratis": false,
+   "permainan": [
+    "berpakaian"
+   ],
+   "beli": "",
+   "cetak": "",
+   "suara": false,
+   "dunia": 3,
+   "mesin": "berpakaian",
+   "kunci": []
   }
- ]
+ ],
+ "dunia": {
+  "2": {
+   "nama": "Taman Petualangan",
+   "ket": "Petualangan di luar rumah",
+   "warna": [
+    "#2F8F4E",
+    "#A7E38E"
+   ],
+   "ikon": "tenda",
+   "beli": ""
+  },
+  "3": {
+   "nama": "Rumah Pak RT",
+   "ket": "Bermain di dalam rumah Pak RT",
+   "warna": [
+    "#C0612B",
+    "#FFC98A"
+   ],
+   "ikon": "rumah_kebun",
+   "beli": ""
+  }
+ }
 }

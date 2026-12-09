@@ -163,7 +163,7 @@
       const gerak = e => { const r = a.kv.getBoundingClientRect(); kx = Math.max(40, Math.min(a.W - 40, e.clientX - r.left)); };
       a.kv.addEventListener('pointerdown', e => { a.kv.setPointerCapture(e.pointerId); gerak(e); });
       a.kv.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'touch') gerak(e); });
-      TM.pakrt(s.teks + ' Geser keranjangnya.', { pose: 'tunjuk', item: s.item });
+      TM.pakrt(s.teks + ' Geser keranjangnya.', { pose: 'tunjuk', kata: s.teks });
     }
   };
 
@@ -215,7 +215,7 @@
           if (dapat >= goal) { selesai = true; setTimeout(() => api.selesai(bintangDari(salah)), 600); }
         } else { salah++; b.goyang = .4; TM.semangati(); }
       });
-      TM.pakrt(teks, { pose: 'tunjuk', item: s && s.item });
+      TM.pakrt(teks, { pose: 'tunjuk', kata: teks });
     }
   };
 })(window.TM);

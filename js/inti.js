@@ -37,7 +37,7 @@ window.TM = window.TM || {};
     taruh(k, v) { try { localStorage.setItem('tm_' + k, JSON.stringify(v)); } catch (e) { /* penuh / diblokir */ } },
     hapus(k) { try { localStorage.removeItem('tm_' + k); } catch (e) {} }
   };
-  TM.pengaturan = Object.assign({ suara: true, efek: true, tingkat: 'mudah' }, TM.simpan.ambil('atur', {}));
+  TM.pengaturan = Object.assign({ suara: true, efek: true, tingkat: 'mudah', gaya: 'gumam', suaraNama: '', batas: 0 }, TM.simpan.ambil('atur', {}));
   TM.simpanAtur = () => TM.simpan.taruh('atur', TM.pengaturan);
 
   // ---------- efek bunyi (dibuat dengan kode) ----------
@@ -70,31 +70,71 @@ window.TM = window.TM || {};
 
   // ---------- suara bicara ----------
   let suaraId = null;
+  TM.daftarSuara = () => ('speechSynthesis' in window) ? speechSynthesis.getVoices().filter(v => /^id/i.test(v.lang)) : [];
   function pilihSuara() {
     if (!('speechSynthesis' in window)) return null;
-    const vs = speechSynthesis.getVoices();
-    suaraId = vs.find(v => /^id(-|_)ID/i.test(v.lang) && /google/i.test(v.name)) || vs.find(v => /^id/i.test(v.lang)) || null;
+    const vs = TM.daftarSuara();
+    const mau = TM.pengaturan.suaraNama;
+    suaraId = (mau && vs.find(v => v.name === mau)) ||
+      vs.find(v => /natural|online|neural/i.test(v.name)) || vs.find(v => /google/i.test(v.name)) || vs[0] || null;
     return suaraId;
   }
   if ('speechSynthesis' in window) { pilihSuara(); speechSynthesis.onvoiceschanged = pilihSuara; }
+  TM.pilihSuara = pilihSuara;
   TM.adaSuaraIndonesia = () => !!(suaraId || pilihSuara());
   TM.klip = {};          // { temaId: { itemId: url } } dari rekaman AI Studio
   let audioJalan = null;
+  // mengucapkan teks; mengembalikan Promise yang selesai saat ucapan berakhir
   TM.ucap = function (teks, item) {
-    if (!TM.pengaturan.suara) return;
-    try {
-      if (audioJalan) { audioJalan.pause(); audioJalan = null; }
-      const tema = TM.temaAktif && TM.temaAktif.id;
-      const url = item && tema && TM.klip[tema] && TM.klip[tema][item.id];
-      if (url) { audioJalan = new Audio(url); audioJalan.play().catch(() => {}); return; }
-      if (!('speechSynthesis' in window)) return;
-      speechSynthesis.cancel();
-      const v = suaraId || pilihSuara();
-      if (!v) return; // tanpa suara Indonesia: cukup teks di gelembung
-      const u = new SpeechSynthesisUtterance(teks.replace(/[*_]/g, ''));
-      u.voice = v; u.lang = v.lang; u.rate = .92; u.pitch = 1.08;
-      speechSynthesis.speak(u);
-    } catch (e) {}
+    return new Promise(selesai => {
+      const perkiraan = Math.min(9000, 500 + String(teks || '').length * 75);
+      if (!TM.pengaturan.suara || !teks) return selesai();
+      try {
+        if (audioJalan) { audioJalan.pause(); audioJalan = null; }
+        const tema = TM.temaAktif && TM.temaAktif.id;
+        const url = item && tema && TM.klip[tema] && TM.klip[tema][item.id];
+        if (url) { audioJalan = new Audio(url); audioJalan.onended = selesai; audioJalan.onerror = selesai; audioJalan.play().catch(selesai); setTimeout(selesai, perkiraan + 2000); return; }
+        if (!('speechSynthesis' in window)) return setTimeout(selesai, perkiraan);
+        speechSynthesis.cancel();
+        const v = suaraId || pilihSuara();
+        if (!v) return setTimeout(selesai, perkiraan); // tanpa suara Indonesia: cukup teks di gelembung
+        const u = new SpeechSynthesisUtterance(String(teks).replace(/[*_]/g, ''));
+        u.voice = v; u.lang = v.lang; u.rate = .95; u.pitch = 1.05;
+        let beres = false; const akhir = () => { if (!beres) { beres = true; selesai(); } };
+        u.onend = akhir; u.onerror = akhir;
+        setTimeout(akhir, perkiraan + 2500); // cadangan bila onend tidak terpanggil
+        speechSynthesis.speak(u);
+      } catch (e) { selesai(); }
+    });
+  };
+  TM.diam = () => { try { if ('speechSynthesis' in window) speechSynthesis.cancel(); if (audioJalan) audioJalan.pause(); } catch (e) {} };
+
+  // gumaman Pak RT: suku kata "mrrp-mew" yang dibuat dengan kode
+  TM.gumam = function (teks) {
+    return new Promise(selesai => {
+      const c = actx();
+      if (!c || !TM.pengaturan.suara) return setTimeout(selesai, 400);
+      const kata = String(teks || '').split(/\s+/).filter(Boolean).length;
+      const n = Math.max(2, Math.min(8, Math.round(kata * .9)));
+      const tanya = /\?\s*$/.test(teks), seru = /!\s*$/.test(teks);
+      let t = c.currentTime + .02;
+      for (let i = 0; i < n; i++) {
+        const lama = .09 + Math.random() * .07;
+        const dasar = 430 + Math.random() * 180 + (seru ? 80 : 0);
+        const akhirNaik = (i === n - 1 && tanya) ? 1.45 : (i === n - 1 ? .78 : .9 + Math.random() * .3);
+        const o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter();
+        o.type = 'triangle'; o2.type = 'sine';
+        o.frequency.setValueAtTime(dasar * .85, t); o.frequency.linearRampToValueAtTime(dasar * 1.12, t + lama * .35); o.frequency.linearRampToValueAtTime(dasar * akhirNaik, t + lama);
+        o2.frequency.setValueAtTime(dasar * 2.01, t); o2.frequency.linearRampToValueAtTime(dasar * 2 * akhirNaik, t + lama);
+        f.type = 'lowpass'; f.frequency.value = 1800; f.Q.value = 4;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .015); g.gain.exponentialRampToValueAtTime(.001, t + lama);
+        const g2 = c.createGain(); g2.gain.value = .25;
+        o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(c.destination);
+        o.start(t); o2.start(t); o.stop(t + lama + .03); o2.stop(t + lama + .03);
+        t += lama + .035 + Math.random() * .03;
+      }
+      setTimeout(selesai, (t - c.currentTime) * 1000 + 120);
+    });
   };
   TM.muatKlip = async function (temaId) {
     if (TM.klip[temaId] !== undefined) return;
@@ -243,22 +283,28 @@ window.TM = window.TM || {};
     uji.onerror = () => { img.src = TM.pakrtGambar; };
     uji.src = src;
   };
+  // Pak RT berbicara: gelembung teks + gumaman (atau suara, sesuai pilihan orang tua).
+  // opsi.kata = kata kunci yang tetap diucapkan jelas; opsi.lafal = teks lengkap untuk mode "bicara".
   TM.pakrt = function (teks, opsi) {
     opsi = opsi || {};
-    const w = document.querySelector('.pakrt'); if (!w) return;
+    const w = document.querySelector('.pakrt'); if (!w) return Promise.resolve();
     const g = w.querySelector('.gelembung');
     g.textContent = teks; g.classList.add('muncul');
     w.classList.remove('gerak'); void w.offsetWidth; w.classList.add('gerak');
     if (opsi.pose) TM.pose(opsi.pose);
-    if (opsi.ucap !== false) TM.ucap(opsi.lafal || teks, opsi.item);
     clearTimeout(timerGel);
-    if (opsi.lama !== 0) timerGel = setTimeout(() => g.classList.remove('muncul'), opsi.lama || 4200);
+    let janji;
+    if (opsi.ucap === false) janji = Promise.resolve();
+    else if (TM.pengaturan.gaya === 'bicara') janji = TM.ucap(opsi.lafal || teks, opsi.item);
+    else janji = TM.gumam(teks).then(() => opsi.kata ? TM.ucap(opsi.kata, opsi.item) : null);
+    janji.then(() => { if (opsi.lama !== 0) timerGel = setTimeout(() => g.classList.remove('muncul'), opsi.lama || 2600); });
+    return janji;
   };
   TM.diamPakrt = () => { const g = document.querySelector('.pakrt .gelembung'); if (g) g.classList.remove('muncul'); };
   TM.PUJIAN = ['Hebat!', 'Pintar!', 'Betul sekali!', 'Mantap!', 'Keren!', 'Wah, jago!'];
   TM.SEMANGAT = ['Hampir! Coba lagi, ya.', 'Ayo coba lagi!', 'Pelan-pelan saja, kamu pasti bisa.'];
-  TM.puji = item => { TM.bunyi('benar'); TM.pakrt(TM.satu(TM.PUJIAN), { pose: 'senang', lama: 1800 }); };
-  TM.semangati = () => { TM.bunyi('salah'); TM.pakrt(TM.satu(TM.SEMANGAT), { pose: 'pikir', lama: 2200 }); };
+  TM.puji = () => { TM.bunyi('benar'); return TM.pakrt(TM.satu(TM.PUJIAN), { pose: 'senang', lama: 1500 }); };
+  TM.semangati = () => { TM.bunyi('salah'); return TM.pakrt(TM.satu(TM.SEMANGAT), { pose: 'pikir', lama: 2000 }); };
 
   // ---------- modal ----------
   TM.modal = function (isi, opsi) {

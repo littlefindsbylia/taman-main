@@ -41,13 +41,13 @@
         const dompet = el('div', { class: 'dompet' }, pecahan.map(n => uang(n, () => { if (isi.length < 12) { isi.push(n); TM.bunyi('koin'); segar(); } })));
         const tombol = el('button', { class: 'btn-utama', gaya: 'margin-top:12px', teks: 'Bayar', onclick: () => {
           const t = isi.reduce((a, c) => a + c, 0);
-          if (t === b.harga) { TM.puji(); TM.pakrt('Uangnya pas! Terima kasih sudah belanja.', { pose: 'senang', lama: 1800 }); r++; setTimeout(lanjut, 1500); }
-          else if (t < b.harga) { salah++; TM.bunyi('salah'); TM.pakrt('Uangnya masih kurang ' + TM.rupiah(b.harga - t) + '.', { pose: 'pikir' }); }
-          else { salah++; TM.bunyi('salah'); TM.pakrt('Kelebihan ' + TM.rupiah(t - b.harga) + '. Kurangi sedikit, ya.', { pose: 'pikir' }); }
+          if (t === b.harga) { tombol.disabled = true; TM.bunyi('benar'); r++; Promise.all([TM.tunggu(900), TM.pakrt('Uangnya pas! Terima kasih sudah belanja.', { pose: 'senang', lama: 1500 })]).then(lanjut); }
+          else if (t < b.harga) { salah++; TM.bunyi('salah'); TM.pakrt('Uangnya masih kurang ' + TM.rupiah(b.harga - t) + '.', { pose: 'pikir', kata: 'kurang ' + (b.harga - t).toLocaleString('id-ID') + ' rupiah' }); }
+          else { salah++; TM.bunyi('salah'); TM.pakrt('Kelebihan ' + TM.rupiah(t - b.harga) + '. Kurangi sedikit, ya.', { pose: 'pikir', kata: 'lebih ' + (t - b.harga).toLocaleString('id-ID') + ' rupiah' }); }
         } });
         segar();
         p.appendChild(jumlah); p.appendChild(nampan); p.appendChild(dompet); p.appendChild(tombol);
-        TM.pakrt(b.nama + ' harganya ' + b.harga.toLocaleString('id-ID') + ' rupiah. Ayo bayar dengan uang yang pas!', { pose: 'tunjuk', lama: 4500 });
+        TM.pakrt(b.nama + ' harganya ' + TM.rupiah(b.harga) + '. Ayo bayar dengan uang yang pas!', { pose: 'tunjuk', lafal: b.nama + ' harganya ' + b.harga.toLocaleString('id-ID') + ' rupiah. Ayo bayar dengan uang yang pas!', kata: b.nama + ', ' + b.harga.toLocaleString('id-ID') + ' rupiah', lama: 4500 });
       }
       function kembalian(b) {
         const bayar = [5000, 10000, 20000].find(n => n > b.harga);
@@ -63,13 +63,13 @@
           const o = el('button', { class: 'opsi teks', gaya: 'font-size:26px' }, TM.rupiah(v));
           o.addEventListener('click', () => {
             if (o.classList.contains('redup')) return;
-            if (v === benar) { o.classList.add('benar'); TM.puji(); TM.pakrt('Betul! Kembaliannya ' + benar.toLocaleString('id-ID') + ' rupiah.', { pose: 'senang', lama: 2000 }); r++; setTimeout(lanjut, 1700); }
-            else { salah++; o.classList.add('salah', 'redup'); TM.semangati(); }
+            if (v === benar) { if (g.dataset.selesai) return; g.dataset.selesai = 1; o.classList.add('benar'); TM.bunyi('benar'); r++; TM.pakrt('Betul! Kembaliannya ' + benar.toLocaleString('id-ID') + ' rupiah.', { pose: 'senang', kata: benar.toLocaleString('id-ID') + ' rupiah', lama: 1500 }).then(lanjut); }
+            else if (!g.dataset.selesai) { salah++; o.classList.add('salah', 'redup'); TM.semangati(); }
           });
           g.appendChild(o);
         });
         p.appendChild(g);
-        TM.pakrt('Harganya ' + b.harga.toLocaleString('id-ID') + ', kamu bayar ' + bayar.toLocaleString('id-ID') + '. Berapa kembaliannya?', { pose: 'tunjuk', lama: 5000 });
+        TM.pakrt('Harganya ' + TM.rupiah(b.harga) + ', kamu bayar ' + TM.rupiah(bayar) + '. Berapa kembaliannya?', { pose: 'tunjuk', kata: 'Harganya ' + b.harga.toLocaleString('id-ID') + ', kamu bayar ' + bayar.toLocaleString('id-ID') + '. Berapa kembaliannya?', lama: 5000 });
       }
       lanjut();
     }
