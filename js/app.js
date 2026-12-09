@@ -195,7 +195,7 @@
     const tutup = TM.modal([
       el('div', { class: 'tengah' }, [TM.img(srcIkon(t.ikon), { gaya: 'width:80px;height:80px;object-fit:contain' })]),
       el('h2', { class: 'tengah', teks: t.nama + ' masih terkunci 🔒' }),
-      el('p', { class: 'tengah', teks: 'Minta orang tua membukanya di Pojok Orang Tua.' }),
+      el('p', { class: 'tengah', teks: perGerbang() ? t.nama + ' bagian dari ' + infoDunia(duniaDari(t)).nama + '. Minta orang tua membuka aksesnya di Pojok Orang Tua.' : 'Minta orang tua membukanya di Pojok Orang Tua.' }),
       el('div', { class: 'baris', gaya: 'justify-content:center;margin-top:12px' }, [
         el('button', { class: 'btn-dua', teks: 'Nanti', onclick: () => tutup() }),
         el('button', { class: 'btn-utama', teks: '👪 Orang tua', onclick: () => { tutup(); TM.gerbang(() => pojokOrtu(t)); } })
@@ -309,6 +309,7 @@
     if (waktuHabis()) istirahat();
   }, 10000);
 
+  const perGerbang = () => !katalog || katalog.modeJual !== 'item';
   // ---------- Pojok Orang Tua ----------
   function pojokOrtu(sorot) {
     const L = (katalog && katalog.tautan) || {};
@@ -331,14 +332,27 @@
         el('span', { class: 'ka', teks: t.gratis ? 'Gratis' : b ? '✅ Terbuka' : 'Beli ›' })
       ]);
     };
-    const daftar = katalog ? [1, 2, 3].flatMap(n => {
+    const ringkas = t => el('div', { class: 'tautan', gaya: 'padding:6px 10px;margin:3px 0' }, [
+      TM.img(srcIkon(t.ikon), { gaya: 'width:28px;height:28px;object-fit:contain' }), el('span', { teks: t.nama }),
+      el('span', { class: 'ka', teks: t.gratis ? 'Gratis' : terbuka(t) ? '✅' : '🔒' })]);
+    const daftar = !katalog ? [] : perGerbang() ? [1, 2, 3].flatMap(n => {
+      const isi = katalog.tema.filter(t => duniaDari(t) === n); if (!isi.length) return [];
+      const d = infoDunia(n), kunci = isi.filter(t => !t.gratis && !terbuka(t)).length;
+      const beli = n === 1 ? (L.semua || L.lynk) : (d.beli || L.lynk);
+      return [el('h3', { teks: (n === 1 ? '🌳 ' : n === 2 ? '🏕️ ' : '🏠 ') + d.nama }),
+        kunci ? el('a', { class: 'tautan', href: beli, target: '_blank', rel: 'noopener', gaya: 'background:#FFF3D6' + (sorot && duniaDari(sorot) === n ? ';outline:3px solid var(--oranye)' : '') }, [el('span', { teks: '🔑' }),
+          el('div', {}, [el('b', { teks: 'Akses ' + d.nama }), el('div', { class: 'kecil', teks: kunci + ' masih terkunci · buka semuanya sekaligus' })]), el('span', { class: 'ka', teks: 'Beli ›' })])
+          : el('div', { class: 'tautan', gaya: 'background:#E6F8EC' }, [el('span', { teks: '✅' }), el('b', { teks: 'Semua sudah terbuka' })]),
+        ...isi.map(ringkas)];
+    }) : [1, 2, 3].flatMap(n => {
       const isi = katalog.tema.filter(t => duniaDari(t) === n); if (!isi.length) return [];
       const d = infoDunia(n);
       return [el('h3', { teks: (n === 1 ? '🌳 ' : n === 2 ? '🏕️ ' : '🏠 ') + d.nama }),
         d.beli ? el('a', { class: 'tautan', href: d.beli, target: '_blank', rel: 'noopener', gaya: 'background:#FFF3D6' }, [el('span', { teks: '🔑' }), el('b', { teks: 'Buka seluruh ' + d.nama }), el('span', { class: 'ka', teks: 'Beli ›' })]) : null,
         ...isi.map(baris)];
-    }) : [];
-    if (L.induk) daftar.unshift(el('a', { class: 'tautan', href: L.induk, target: '_blank', rel: 'noopener', gaya: 'background:#FFE7C2' }, [el('span', { teks: '🗝️' }), el('div', {}, [el('b', { teks: 'Kunci Induk' }), el('div', { class: 'kecil', teks: 'Membuka ketiga gerbang sekaligus' })]), el('span', { class: 'ka', teks: 'Beli ›' })]));
+    });
+    const adaKunci = katalog && katalog.tema.some(t => !t.gratis && !terbuka(t));
+    if ((L.induk || perGerbang()) && adaKunci) daftar.unshift(el('a', { class: 'tautan', href: L.induk || L.lynk, target: '_blank', rel: 'noopener', gaya: 'background:#FFE7C2' }, [el('span', { teks: '🗝️' }), el('div', {}, [el('b', { teks: 'Kunci Induk' }), el('div', { class: 'kecil', teks: 'Membuka ketiga gerbang sekaligus' })]), el('span', { class: 'ka', teks: 'Beli ›' })]));
     const cetak = katalog ? katalog.tema.filter(t => t.cetak).map(t => el('a', { class: 'tautan', href: t.cetak, target: '_blank', rel: 'noopener' }, [
       el('span', { teks: '🖨️' }), el('div', {}, [el('b', { teks: 'Lembar cetak ' + t.nama })]), el('span', { class: 'ka', teks: '›' })])) : [];
     // suara
