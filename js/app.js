@@ -270,6 +270,12 @@
         ])))
       ]);
     });
+    const hd = katalog.hadiah || [], hk = TM.simpan.ambil('hadiah', {});
+    if (hd.length) halaman.push(el('div', { class: 'halaman-stiker', gaya: 'background:linear-gradient(160deg,#FFE6A855,#F7B26A33)' }, [
+      el('h3', { teks: '🎁 Stiker Hadiah dari Buku Cetak' }),
+      el('div', { class: 'grid-stiker' }, hd.map(h => el('div', { class: 'stiker' + (hk[h.id] ? '' : ' belum'), title: h.nama }, [
+        TM.img(srcIkon(h.ikon)), el('span', { teks: hk[h.id] ? h.nama : '?' })]))),
+      el('p', { class: 'kecil', teks: 'Selesaikan misi di buku cetak little finds by Lia, lalu pindai QR-nya.' })]));
     const tutup = TM.modal([
       el('h2', { teks: '📒 Buku Stiker' }),
       el('p', { teks: 'Selesaikan permainan untuk mengumpulkan stiker! (' + punya + '/' + total + ')' }),
@@ -277,6 +283,33 @@
       el('div', { class: 'tengah', gaya: 'margin-top:12px' }, el('button', { class: 'btn-utama', teks: 'Tutup', onclick: () => tutup() }))
     ]);
     TM.pakrt(punya ? 'Wah, koleksimu sudah ' + punya + ' stiker!' : 'Ayo kumpulkan stiker pertamamu!', { pose: 'senang' });
+  }
+
+  // ---------- tautan dari QR buku cetak ----------
+  // ?main=<idTema>[&m=<idPermainan>] membuka permainan; ?hadiah=<id> memberi stiker hadiah.
+  function prosesTautan() {
+    const q = new URLSearchParams(location.search), idMain = q.get('main'), idHadiah = q.get('hadiah'), idM = q.get('m');
+    if (!idMain && !idHadiah) return;
+    try { q.delete('main'); q.delete('hadiah'); q.delete('m'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '')); } catch (e) {}
+    if (idHadiah) {
+      const h = (katalog.hadiah || []).find(x => x.id === idHadiah);
+      if (!h) { TM.pakrt('Stiker hadiah ini belum tersedia. Coba lagi nanti, ya.', { pose: 'pikir' }); return; }
+      const hk = TM.simpan.ambil('hadiah', {}), baru = !hk[h.id];
+      if (baru) { hk[h.id] = Date.now(); TM.simpan.taruh('hadiah', hk); }
+      TM.bunyi('menang');
+      const tutup = TM.modal([
+        el('div', { class: 'stiker-baru' }, [el('div', { class: 'stiker' }, TM.img(srcIkon(h.ikon))), el('b', { teks: (baru ? 'Stiker hadiah baru: ' : 'Kamu sudah punya: ') + h.nama + '!' }),
+          el('span', { class: 'kecil', teks: h.sumber ? 'Dari buku ' + h.sumber : 'Dari buku cetak' })]),
+        el('div', { class: 'tengah', gaya: 'margin-top:12px' }, [el('button', { class: 'btn-dua', teks: '📒 Buku Stiker', onclick: () => { tutup(); bukuStiker(); } }), ' ', el('button', { class: 'btn-utama', teks: 'Asyik!', onclick: () => tutup() })])]);
+      TM.pakrt(baru ? 'Hebat! Misimu di buku selesai. Ini stiker hadiahnya!' : 'Stiker ini sudah ada di Buku Stiker-mu.', { pose: 'senang' });
+      return;
+    }
+    const t = katalog.tema.find(x => x.id === idMain);
+    if (!t) return;
+    if (!terbuka(t)) return terkunci(t);
+    if (duniaDari(t) > 1) return mulaiMain(t, t.mesin);
+    if (idM && t.permainan.includes(idM)) return mulaiMain(t, idM);
+    bukaTema(t);
   }
 
   // ---------- batas waktu main ----------
@@ -377,7 +410,7 @@
     const hapus = el('button', { class: 'btn-dua', gaya: 'font-size:16px', teks: 'Hapus kode, bintang & stiker di HP ini', onclick: () => {
       const t2 = TM.modal([el('h2', { teks: 'Yakin?' }), el('p', { teks: 'Semua kode, bintang, dan stiker di HP ini akan dihapus. Simpan kartu akses Anda agar bisa memasukkan kode lagi.' }),
         el('div', { class: 'baris' }, [el('button', { class: 'btn-dua', teks: 'Batal', onclick: () => t2() }),
-          el('button', { class: 'btn-utama', teks: 'Hapus', onclick: () => { ['kunci', 'kode', 'bintang', 'stiker'].forEach(TM.simpan.hapus); t2(); tutup(); gambarLobi(); } })])]);
+          el('button', { class: 'btn-utama', teks: 'Hapus', onclick: () => { ['kunci', 'kode', 'bintang', 'stiker', 'hadiah'].forEach(TM.simpan.hapus); t2(); tutup(); gambarLobi(); } })])]);
     } });
     const tutup = TM.modal([
       el('h2', { teks: '👪 Pojok Orang Tua' }),
@@ -409,7 +442,7 @@
 
   async function mulai() {
     gambarLobi();
-    try { await muatKatalog(); gambarLobi(true); if (waktuHabis()) istirahat(); }
+    try { await muatKatalog(); gambarLobi(true); if (waktuHabis()) istirahat(); else prosesTautan(); }
     catch (e) { TM.pakrt('Sambungkan internet sekali dulu, ya, supaya Taman Main bisa disiapkan.', { pose: 'pikir', lama: 0 }); }
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   }
