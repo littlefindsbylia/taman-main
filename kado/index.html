@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kotak Kado Pak RT 🎁</title>
+<meta name="description" content="Ada kado untukmu dari @littlefindsbylia. Masukkan kode kadomu untuk membukanya.">
+<meta name="theme-color" content="#2F8F8C">
+<link rel="icon" href="../aset/ikon-192.png">
+<style>
+@font-face { font-family: "Lilita One"; src: url("../fonts/LilitaOne.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Patrick Hand"; src: url("../fonts/PatrickHand.woff2") format("woff2"); font-display: swap; }
+:root { --tinta: #2E1F28; --kuning: #FFE066; --teal: #2F8F8C; --merah: #E0405A; --krem: #FFF8EC; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font: 19px "Patrick Hand", system-ui, sans-serif; color: var(--tinta);
+  background: radial-gradient(circle at 50% 0%, #FFE9B8 0, #FFD3A1 35%, #F7A986 100%); background-attachment: fixed; }
+main { max-width: 520px; margin: 0 auto; padding: 22px 16px 60px; text-align: center; }
+h1, h2, .lilita { font-family: "Lilita One", system-ui; font-weight: 400; margin: 0; }
+h1 { font-size: 34px; line-height: 1.1; }
+.kartu { background: var(--krem); border: 3px solid var(--tinta); border-radius: 22px; padding: 18px; margin: 16px 0; box-shadow: 0 6px 0 var(--tinta); text-align: left; }
+.kartu.tengah { text-align: center; }
+input { font: 26px "Lilita One"; letter-spacing: 2px; text-transform: uppercase; text-align: center; width: 100%; padding: 12px; border: 3px solid var(--tinta); border-radius: 14px; background: #fff; color: var(--tinta); }
+button, a.tombol { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin: 10px 0 0; padding: 14px 16px; font: 21px "Lilita One"; color: var(--tinta); text-decoration: none;
+  background: var(--kuning); border: 3px solid var(--tinta); border-radius: 16px; box-shadow: 0 5px 0 var(--tinta); cursor: pointer; }
+button:active, a.tombol:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--tinta); }
+.b-teal { background: #8FE0D8; } .b-merah { background: #FFB3BF; } .b-putih { background: #fff; } .b-yt { background: #FF6B6B; color: #fff; }
+.kecil { font-size: 16px; color: #6a5560; }
+.galat { color: #B3123A; font-weight: 700; margin-top: 8px; min-height: 1.2em; }
+.pakrt { width: 120px; display: block; margin: 0 auto -6px; }
+/* kotak kado */
+#panggung { position: relative; height: 330px; margin: 10px auto 0; width: 280px; cursor: pointer; }
+.kotak { position: absolute; left: 30px; bottom: 10px; width: 220px; height: 170px; background: #E0405A; border: 4px solid var(--tinta); border-radius: 12px; }
+.kotak::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 38px; margin-left: -19px; background: var(--kuning); border-left: 4px solid var(--tinta); border-right: 4px solid var(--tinta); }
+.tutup { position: absolute; left: 18px; bottom: 172px; width: 244px; height: 54px; background: #F2566F; border: 4px solid var(--tinta); border-radius: 12px; transition: transform .7s cubic-bezier(.2,1.4,.4,1), opacity .7s; z-index: 2; }
+.tutup::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 38px; margin-left: -19px; background: var(--kuning); border-left: 4px solid var(--tinta); border-right: 4px solid var(--tinta); }
+.pita { position: absolute; left: 50%; bottom: 218px; width: 110px; height: 60px; margin-left: -55px; z-index: 3; transition: transform .7s, opacity .7s; }
+.pita i { position: absolute; top: 6px; width: 50px; height: 44px; background: var(--kuning); border: 4px solid var(--tinta); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; }
+.pita i:first-child { left: 2px; transform: rotate(-18deg); } .pita i:last-child { right: 2px; transform: rotate(18deg); }
+.label { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%) rotate(-4deg); background: #fff; border: 3px solid var(--tinta); border-radius: 10px; padding: 4px 12px; font: 20px "Lilita One"; white-space: nowrap; z-index: 4; transition: opacity .4s; }
+#panggung.goyang { animation: goyang .5s ease-in-out infinite; }
+@keyframes goyang { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-4deg) } 75% { transform: rotate(4deg) } }
+#panggung.buka .tutup { transform: translate(40px,-170px) rotate(28deg); opacity: 0; }
+#panggung.buka .pita { transform: translate(-60px,-180px) rotate(-40deg); opacity: 0; }
+#panggung.buka .label { opacity: 0; }
+.muncul { position: absolute; left: 50%; bottom: 60px; width: 170px; margin-left: -85px; transform: translateY(40px) scale(.6); opacity: 0; transition: all .8s cubic-bezier(.2,1.5,.4,1) .25s; z-index: 1; }
+#panggung.buka .muncul { transform: translateY(-120px) scale(1); opacity: 1; }
+#konfeti { position: fixed; inset: 0; pointer-events: none; z-index: 9; }
+.isi-baris { display: flex; align-items: center; gap: 10px; }
+.isi-baris .ikon { font-size: 30px; }
+.pisah { margin: 22px 0 6px; font: 20px "Lilita One"; }
+label.cek { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 17px; margin-top: 8px; }
+label.cek input { width: auto; }
+[hidden] { display: none !important; }
+</style>
+</head><body>
+<canvas id="konfeti"></canvas>
+<main>
+  <!-- 1. masukkan kode -->
+  <section id="lKode">
+    <img class="pakrt" src="../aset/pakrt/sapa.webp" alt="Pak RT">
+    <div class="kartu tengah">
+      <h1>Ada kado untukmu! 🎁</h1>
+      <p>Masukkan <b>kode kado</b> yang dikirim ke kamu.</p>
+      <input id="kode" placeholder="NAMA-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20">
+      <button id="btnBuka">Buka kado</button>
+      <div id="galat" class="galat"></div>
+      <div id="tersimpan"></div>
+    </div>
+    <p class="kecil">Kotak Kado Pak RT · @littlefindsbylia</p>
+  </section>
+
+  <!-- 2. kotak kado -->
+  <section id="lKotak" hidden>
+    <h1 id="judulKotak">Kado untuk …</h1>
+    <p class="kecil">Ketuk kotaknya untuk membuka!</p>
+    <div id="panggung" class="goyang">
+      <img class="muncul" src="../aset/pakrt/senang.webp" alt="">
+      <div class="kotak"></div><div class="tutup"></div><div class="pita"><i></i><i></i></div>
+      <div class="label" id="labelKotak">untuk …</div>
+    </div>
+  </section>
+
+  <!-- 3. isi kado -->
+  <section id="lIsi" hidden>
+    <div class="kartu tengah">
+      <h1 id="sapa">Halo!</h1>
+      <p id="dariTeks"></p>
+      <p id="pesan" style="font-size:21px"></p>
+    </div>
+    <div class="pisah">🎁 Isi kadomu</div>
+    <div id="daftarIsi"></div>
+
+    <div class="pisah">📸 Pamerkan kadomu</div>
+    <div class="kartu tengah">
+      <p style="margin-top:0">Unggah ke Story lalu <b>tag @littlefindsbylia</b> ya!</p>
+      <button id="btnStory" class="b-teal">Pamer di Story 📸</button>
+      <label class="cek"><input type="checkbox" id="pakaiNama"> Tampilkan nama di gambar</label>
+    </div>
+
+    <div class="kartu tengah">
+      <h2>🎬 Cerita Pak RT di YouTube</h2>
+      <p style="margin:6px 0 0">Cerita kocak (kadang seram!) dari Kos Tanggal Tua, didongengkan Pak RT.</p>
+      <a class="tombol b-yt" href="https://www.youtube.com/@littlefindsbylia?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe Cerita Pak RT</a>
+    </div>
+    <a class="tombol b-putih" href="https://instagram.com/littlefindsbylia" target="_blank" rel="noopener">📷 Ikuti @littlefindsbylia</a>
+    <a class="tombol b-merah" id="btnLynk" href="https://lynk.id/kap29" target="_blank" rel="noopener">🛍️ Lihat koleksi lengkap</a>
+    <p class="kecil" style="margin-top:26px">Sudah buka kadonya? Kabari kami, yuk (opsional).</p>
+    <button id="btnSudah" class="b-putih" style="font-size:17px;padding:10px">Aku sudah buka! 🎉</button>
+    <div id="sudahInfo" class="kecil"></div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  const normal = k => String(k || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const rapi = k => { const n = normal(k), m = String(k || '').toUpperCase().match(/^([A-Z]+)\W*([A-Z0-9]{4})$/); return m ? m[1] + '-' + m[2] : n; };
+  const b64ke = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const ambil = (k, b) => { try { const v = localStorage.getItem(k); return v == null ? b : JSON.parse(v); } catch (e) { return b; } };
+  const taruh = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  let KADO = null, KODE = '';
+
+  async function idBerkas(kode) {
+    const h = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode('kado|' + normal(kode))));
+    return [...h.slice(0, 16)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  async function bukaKunci(kode, buf) {
+    const u8 = new Uint8Array(buf), garam = u8.slice(0, 16), iv = u8.slice(16, 28), data = u8.slice(28);
+    const bahan = await crypto.subtle.importKey('raw', enc.encode(normal(kode)), 'PBKDF2', false, ['deriveKey']);
+    const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: garam, iterations: 60000, hash: 'SHA-256' }, bahan, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    return JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, k, data)));
+  }
+  async function cobaBuka(kodeMentah) {
+    const g = $('galat'); g.textContent = '';
+    const kode = rapi(kodeMentah);
+    if (normal(kode).length < 5) { g.textContent = 'Kodenya belum lengkap. Contoh: ALYA-7K3Q'; return; }
+    if (!window.crypto || !crypto.subtle) { g.textContent = 'Browser ini belum mendukung kotak kado. Coba buka di Chrome terbaru.'; return; }
+    $('btnBuka').disabled = true; $('btnBuka').textContent = 'Mencari kado…';
+    try {
+      const r = await fetch('k/' + await idBerkas(kode) + '.bin', { cache: 'no-store' });
+      if (r.status === 404) throw new Error('tidak');
+      if (!r.ok) throw new Error('jaringan');
+      KADO = await bukaKunci(kode, await r.arrayBuffer()); KODE = kode;
+      const s = ambil('kado_tersimpan', []); if (!s.some(x => x.k === kode)) { s.unshift({ k: kode, u: KADO.untuk }); taruh('kado_tersimpan', s.slice(0, 10)); }
+      tampilKotak();
+    } catch (e) {
+      g.textContent = e.message === 'tidak' ? 'Kode tidak ditemukan. Periksa lagi ejaannya, ya.'
+        : e.message === 'jaringan' || e.name === 'TypeError' ? 'Internet sepertinya putus. Coba lagi sebentar lagi.' : 'Kodenya tidak cocok. Periksa lagi, ya.';
+    }
+    $('btnBuka').disabled = false; $('btnBuka').textContent = 'Buka kado';
+  }
+  $('btnBuka').onclick = () => cobaBuka($('kode').value);
+  $('kode').addEventListener('keydown', e => { if (e.key === 'Enter') cobaBuka($('kode').value); });
+
+  function tampilKotak() {
+    $('lKode').hidden = true; $('lKotak').hidden = false;
+    $('judulKotak').textContent = 'Kado untuk ' + KADO.untuk + '!'; $('labelKotak').textContent = 'untuk ' + KADO.untuk;
+    const p = $('panggung'); let sudah = false;
+    p.onclick = () => {
+      if (sudah) return; sudah = true; p.classList.remove('goyang'); p.classList.add('buka'); konfeti();
+      setTimeout(tampilIsi, 1500);
+    };
+  }
+  function tampilIsi() {
+    $('lKotak').hidden = true; $('lIsi').hidden = false; window.scrollTo(0, 0);
+    $('sapa').textContent = 'Halo, ' + KADO.untuk + '! 🎉';
+    $('dariTeks').innerHTML = 'Ini kado kecil dari <b></b>'; $('dariTeks').querySelector('b').textContent = KADO.dari || '@littlefindsbylia';
+    $('pesan').textContent = KADO.pesan || '';
+    const w = $('daftarIsi'); w.textContent = '';
+    const kartu = (ikon, judul, ket, tombol, aksi, kelas) => {
+      const k = document.createElement('div'); k.className = 'kartu';
+      k.innerHTML = '<div class="isi-baris"><span class="ikon"></span><div><b class="lilita" style="font-size:21px"></b><div class="kecil"></div></div></div>';
+      k.querySelector('.ikon').textContent = ikon; k.querySelector('b').textContent = judul; k.querySelector('.kecil').textContent = ket;
+      const b = document.createElement('button'); b.textContent = tombol; if (kelas) b.className = kelas; b.onclick = () => aksi(b); k.appendChild(b); w.appendChild(k);
+    };
+    (KADO.lembar || []).forEach(l => kartu('📄', l.judul, l.halaman + ' halaman · bisa dicetak · dibuat khusus untuk ' + KADO.untuk, '⬇️ Unduh PDF', () => {
+      const blob = new Blob([b64ke(l.pdf)], { type: 'application/pdf' }), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = l.file || 'kado.pdf'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    }));
+    if (KADO.tema) kartu('🎮', KADO.tema.nama, 'Permainan Taman Main, terbuka selamanya di HP ini', 'Main sekarang', () => {
+      const k = ambil('tm_kunci', {}); k[KADO.tema.id] = KADO.tema.kunci; taruh('tm_kunci', k);
+      location.href = '../?main=' + encodeURIComponent(KADO.tema.id);
+    }, 'b-teal');
+    if (KADO.stiker) kartu('⭐', 'Stiker "Penerima Kado Pak RT"', 'Masuk ke Buku Stiker di Taman Main', 'Ambil stiker', () => { location.href = '../?hadiah=kado'; }, 'b-teal');
+    fetch('../tema/katalog.json', { cache: 'no-cache' }).then(r => r.json()).then(k => { if (k.tautan && k.tautan.lynk) $('btnLynk').href = k.tautan.lynk; }).catch(() => {});
+  }
+
+  // ---------- gambar story ----------
+  const muatGambar = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+  function teksTepi(c, t, x, y, uk, isi, tepi, lebar) { c.font = uk + 'px "Lilita One"'; c.lineJoin = 'round'; c.lineWidth = lebar || uk * .18; c.strokeStyle = tepi || '#2E1F28'; c.strokeText(t, x, y); c.fillStyle = isi; c.fillText(t, x, y); }
+  $('btnStory').onclick = async () => {
+    const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+    await document.fonts.load('80px "Lilita One"');
+    const gr = c.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#FFE9B8'); gr.addColorStop(.5, '#FFC59B'); gr.addColorStop(1, '#F28E7B'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 90; i++) { c.fillStyle = ['#FFE066', '#E0405A', '#2F8F8C', '#fff', '#8FE0D8'][i % 5]; c.save(); c.translate((i * 397) % W, (i * 613) % H); c.rotate(i); c.fillRect(-9, -4, 18, 8); c.restore(); }
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    teksTepi(c, 'Aku dapat kado', W / 2, 300, 110, '#FFE066', '#2E1F28', 22);
+    teksTepi(c, 'dari Pak RT! 🎁', W / 2, 425, 110, '#FFE066', '#2E1F28', 22);
+    // kotak kado terbuka
+    const kx = W / 2 - 230, ky = 1050; c.lineWidth = 10; c.strokeStyle = '#2E1F28';
+    const kotak = (x, y, w, h, isi) => { c.fillStyle = isi; c.beginPath(); c.roundRect(x, y, w, h, 24); c.fill(); c.stroke(); c.fillStyle = '#FFE066'; c.fillRect(x + w / 2 - 38, y + 5, 76, h - 10); c.strokeRect(x + w / 2 - 38, y, 76, h); };
+    const pk = await muatGambar('../aset/pakrt/senang.webp'); if (pk) c.drawImage(pk, W / 2 - 230, ky - 470, 460, 460 * pk.height / pk.width);
+    kotak(kx, ky, 460, 360, '#E0405A');
+    c.save(); c.translate(kx + 420, ky - 150); c.rotate(.5); kotak(-250, -55, 500, 110, '#F2566F'); c.restore();
+    if ($('pakaiNama').checked) teksTepi(c, 'untuk ' + KADO.untuk, W / 2, ky + 470, 76, '#FFFFFF', '#2E1F28', 16);
+    c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath(); c.roundRect(110, 1610, W - 220, 210, 40); c.fill(); c.lineWidth = 8; c.stroke();
+    c.fillStyle = '#2E1F28'; c.font = '62px "Lilita One"'; c.fillText('@littlefindsbylia', W / 2, 1675);
+    c.font = '40px "Patrick Hand"'; c.fillText('Tonton Cerita Pak RT di YouTube @littlefindsbylia', W / 2, 1755);
+    const blob = await new Promise(r => cv.toBlob(r, 'image/png')), file = new File([blob], 'kado-pak-rt.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: 'Aku dapat kado dari @littlefindsbylia! 🎁' }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'kado-pak-rt.png'; document.body.appendChild(a); a.click(); a.remove();
+  };
+
+  // ---------- kabari (opsional) ----------
+  $('btnSudah').onclick = async () => {
+    const t = 'Kado untuk ' + KADO.untuk + ' sudah kubuka! Terima kasih @littlefindsbylia 🎉';
+    try { await navigator.clipboard.writeText(t); $('sudahInfo').textContent = 'Pesan sudah tersalin. Tempel di DM Instagram, lalu kirim ya!'; } catch (e) { $('sudahInfo').textContent = 'Kirim pesan ini di DM: ' + t; }
+    setTimeout(() => window.open('https://ig.me/m/littlefindsbylia', '_blank'), 600);
+  };
+
+  // ---------- konfeti ----------
+  function konfeti() {
+    const cv = $('konfeti'), c = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+    const p = Array.from({ length: 160 }, () => ({ x: innerWidth / 2, y: innerHeight * .55, vx: (Math.random() - .5) * 16, vy: -Math.random() * 18 - 6, r: Math.random() * 6.28, w: 8 + Math.random() * 8, col: ['#FFE066', '#E0405A', '#2F8F8C', '#fff', '#8FE0D8', '#FF9EC4'][Math.floor(Math.random() * 6)] }));
+    let n = 0; (function f() { c.clearRect(0, 0, cv.width, cv.height); p.forEach(q => { q.vy += .45; q.x += q.vx; q.y += q.vy; q.r += .2; c.save(); c.translate(q.x, q.y); c.rotate(q.r); c.fillStyle = q.col; c.fillRect(-q.w / 2, -q.w / 4, q.w, q.w / 2); c.restore(); }); if (++n < 150) requestAnimationFrame(f); else c.clearRect(0, 0, cv.width, cv.height); })();
+  }
+
+  // ---------- awal ----------
+  const q = new URLSearchParams(location.search).get('k');
+  const s = ambil('kado_tersimpan', []);
+  if (s.length) { const w = $('tersimpan'); w.innerHTML = '<p class="kecil" style="margin:14px 0 0">Kado di HP ini:</p>'; s.forEach(x => { const b = document.createElement('button'); b.className = 'b-putih'; b.style.fontSize = '17px'; b.style.padding = '8px'; b.textContent = '🎁 ' + x.u + ' (' + x.k + ')'; b.onclick = () => cobaBuka(x.k); w.appendChild(b); }); }
+  if (q) { $('kode').value = rapi(q); try { history.replaceState(null, '', location.pathname); } catch (e) {} cobaBuka(q); }
+})();
+</script>
+</body></html>

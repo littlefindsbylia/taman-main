@@ -85,6 +85,12 @@
    "nama": "Juara Latihan",
    "ikon": "piala",
    "sumber": "Paket Latihan Besar"
+  },
+  {
+   "id": "kado",
+   "nama": "Penerima Kado Pak RT",
+   "ikon": "hadiah",
+   "sumber": "Kotak Kado Pak RT"
   }
  ],
  "tema": [
