@@ -1,0 +1,33 @@
+{
+ "v": 1797081022929,
+ "tokoh": {
+  "pak_rt": {
+   "biasa": "pakrt_menghakimi",
+   "senang": "pakrt_main",
+   "pikir": "pakrt_mengintip"
+  },
+  "pipit": {
+   "biasa": "pipit_melambai",
+   "senang": "pipit_menang",
+   "pikir": "pipit_berpikir",
+   "bingung": "pipit_bingung"
+  },
+  "dodo": {
+   "biasa": "dodo_jempol",
+   "senang": "dodo_jempol",
+   "kaget": "dodo_kaget",
+   "bingung": "dodo_bingung"
+  },
+  "tata": {
+   "biasa": "tata_menjelaskan",
+   "pikir": "tata_catatan"
+  },
+  "bu_sigap": {
+   "biasa": "busigap_kertas",
+   "senang": "busigap_tepuk"
+  },
+  "mbah_kapan": {
+   "biasa": "mbah_senyum"
+  }
+ }
+}
