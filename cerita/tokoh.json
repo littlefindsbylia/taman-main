@@ -1,5 +1,5 @@
 {
- "v": 1797081022929,
+ "v": 1797081285420,
  "tokoh": {
   "pak_rt": {
    "biasa": "pakrt_menghakimi",
@@ -10,17 +10,22 @@
    "biasa": "pipit_melambai",
    "senang": "pipit_menang",
    "pikir": "pipit_berpikir",
-   "bingung": "pipit_bingung"
+   "bingung": "pipit_bingung",
+   "kaget": "pipit_melambai"
   },
   "dodo": {
    "biasa": "dodo_jempol",
    "senang": "dodo_jempol",
    "kaget": "dodo_kaget",
-   "bingung": "dodo_bingung"
+   "bingung": "dodo_bingung",
+   "pikir": "dodo_jempol"
   },
   "tata": {
    "biasa": "tata_menjelaskan",
-   "pikir": "tata_catatan"
+   "pikir": "tata_catatan",
+   "senang": "tata_menjelaskan",
+   "kaget": "tata_membaca",
+   "bingung": "tata_menjelaskan"
   },
   "bu_sigap": {
    "biasa": "busigap_kertas",
