@@ -1,0 +1,93 @@
+{
+ "versi": 1797076628424,
+ "dibuat": "2026-12-12",
+ "uji": "",
+ "alamat": "https://main.littlefindsbylia.my.id/",
+ "tautan": {
+  "lynk": "https://lynk.id/kap29"
+ },
+ "produk": [
+  {
+   "id": "jld1",
+   "jenis": "jilid",
+   "nama": "Cerita Petualangan Jilid 1",
+   "judul": "Rahasia Peta Kos Tanggal Tua",
+   "ket": "Suara aneh dari loteng membawa si kecil, Pipit, dan Pak RT menemukan sobekan peta tua. Tiga petualangan, sembilan bab, dan banyak akhir cerita untuk dikumpulkan!",
+   "ikon": "📖",
+   "warna": [
+    "#C0612B",
+    "#FFC98A"
+   ],
+   "harga": 29000,
+   "beli": "",
+   "cicip": true,
+   "kunci": [],
+   "jilid": 1,
+   "gambar": []
+  },
+  {
+   "id": "kuis1",
+   "jenis": "kuis",
+   "nama": "Kuis Kepribadian",
+   "judul": "Kamu tokoh yang mana?",
+   "ket": "Kuis tokoh Kos Tanggal Tua untuk anak, plus Kuis Lima Sifat (Big Five) untuk Ayah Bunda.",
+   "ikon": "🔮",
+   "warna": [
+    "#7A4EA8",
+    "#D9C2F0"
+   ],
+   "harga": 19000,
+   "beli": "",
+   "cicip": true,
+   "kunci": []
+  },
+  {
+   "id": "hidup1",
+   "jenis": "warnai",
+   "nama": "Warnai lalu Hidup",
+   "judul": "Gambarmu bisa bergerak!",
+   "ket": "Cetak lembarnya, warnai, foto, lalu lihat gambar si kecil bergerak di layar.",
+   "ikon": "🖍️",
+   "warna": [
+    "#E8574B",
+    "#FFC2A8"
+   ],
+   "harga": 25000,
+   "beli": "",
+   "cicip": true,
+   "kunci": []
+  },
+  {
+   "id": "suara1",
+   "jenis": "suara",
+   "nama": "Buku Suaraku",
+   "judul": "Buku cerita dengan suara si kecil",
+   "ket": "Si kecil membaca dan merekam suaranya sendiri, lalu bisa dikirim ke kakek dan nenek.",
+   "ikon": "🎙️",
+   "warna": [
+    "#1E6FA8",
+    "#A8D8F0"
+   ],
+   "harga": 19000,
+   "beli": "",
+   "cicip": true,
+   "kunci": []
+  }
+ ],
+ "paket": [
+  {
+   "id": "paket1",
+   "nama": "Paket Rumah Cerita",
+   "ket": "Jilid 1, Kuis Kepribadian, Warnai lalu Hidup, dan Buku Suaraku sekaligus.",
+   "ikon": "🏡",
+   "isi": [
+    "jld1",
+    "kuis1",
+    "hidup1",
+    "suara1"
+   ],
+   "harga": 59000,
+   "beli": ""
+  }
+ ]
+}

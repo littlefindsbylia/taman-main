@@ -23,6 +23,7 @@
     katalog = await r.json();
     TM.katalog = katalog;
     try { const baru = await TM.cobaUlangKode(katalog); if (baru.length) gambarLobi(); } catch (e) {}
+    if (TM.cerita) TM.cerita.muatKatalog().catch(() => {});
   }
   const terbuka = t => t.gratis || !!TM.kunciTema()[t.id];
   const cacheTema = {};
@@ -68,6 +69,9 @@
     e.currentTarget.textContent = TM.pengaturan.suara ? '🔊' : '🔇'; if (!TM.pengaturan.suara) TM.diam();
   } });
   const tombolStiker = () => el('button', { class: 'bulat', title: 'Buku Stiker', teks: '📒', onclick: () => { TM.bunyi('klik'); bukuStiker(); } });
+  // dipakai Rumah Cerita (js/cerita_*.js)
+  TM.kerangka = kerangka; TM.tombolOrtu = tombolOrtu; TM.tombolSuara = tombolSuara;
+  TM.bersihNanti = f => bersihMain.push(f);
 
   // ---------- lobi (Gerbang 1) ----------
   function gambarLobi(sapa) {
@@ -130,16 +134,22 @@
   // pintu menuju Gerbang 2 dan 3
   function isiPintu(g) {
     const ada = [2, 3].filter(n => katalog.tema.some(t => duniaDari(t) === n));
-    if (!ada.length) return;
+    if (!ada.length && !TM.cerita) return;
     g.appendChild(el('div', { class: 'rak' }, ['Pintu Petualangan', el('small', { teks: 'Buka pintunya dan lihat isinya!' })]));
-    g.appendChild(el('div', { class: 'pintu-wadah' }, ada.map(n => {
+    const wadah = el('div', { class: 'pintu-wadah' }, ada.map(n => {
       const d = infoDunia(n), isi = katalog.tema.filter(t => duniaDari(t) === n);
       const buka = isi.filter(terbuka).length;
       return el('button', { class: 'pintu', gaya: `background:linear-gradient(160deg,${d.warna[1]},${d.warna[0]})`, onclick: () => { TM.bunyi('balik'); gambarDunia(n); } }, [
         el('div', { class: 'daun-pintu' }, [TM.img(srcIkon(d.ikon)), el('span', { class: 'gagang' })]),
         el('div', {}, [el('b', { teks: d.nama }), el('span', { teks: (d.ket || '') }), el('span', { class: 'kecil', teks: isi.length + ' permainan · ' + (buka === isi.length ? 'semua terbuka' : buka + ' terbuka') })])
       ]);
-    })));
+    }));
+    // pintu Rumah Cerita: cerita pilih jalur, kuis, warnai lalu hidup, buku suara
+    if (TM.cerita) wadah.appendChild(el('button', { class: 'pintu pintu-cerita', gaya: 'background:linear-gradient(160deg,#FFC98A,#C0612B)', onclick: () => { TM.bunyi('balik'); TM.cerita.buka(); } }, [
+      el('div', { class: 'daun-pintu' }, [el('span', { gaya: 'font-size:46px', teks: '📖' }), el('span', { class: 'gagang' })]),
+      el('div', {}, [el('b', { teks: 'Rumah Cerita' }), el('span', { teks: 'Kamu jadi tokoh utamanya!' }), el('span', { class: 'kecil', teks: 'Cerita petualangan, kuis, warnai lalu hidup, buku suara' })])
+    ]));
+    g.appendChild(wadah);
   }
   function pilihTemaUntuk(mesinId) {
     const m = TM.mesin[mesinId];
@@ -288,9 +298,14 @@
   // ---------- tautan dari QR buku cetak ----------
   // ?main=<idTema>[&m=<idPermainan>] membuka permainan; ?hadiah=<id> memberi stiker hadiah.
   function prosesTautan() {
-    const q = new URLSearchParams(location.search), idMain = q.get('main'), idHadiah = q.get('hadiah'), idM = q.get('m');
-    if (!idMain && !idHadiah) return;
-    try { q.delete('main'); q.delete('hadiah'); q.delete('m'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '')); } catch (e) {}
+    const q = new URLSearchParams(location.search), idMain = q.get('main'), idHadiah = q.get('hadiah'), idM = q.get('m'), idCerita = q.get('cerita');
+    if (!idMain && !idHadiah && !idCerita) return;
+    try { q.delete('main'); q.delete('hadiah'); q.delete('m'); q.delete('cerita'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '')); } catch (e) {}
+    // ?cerita=1 membuka Rumah Cerita; ?cerita=jld1 langsung ke jilidnya (dari kartu akses atau halaman promo)
+    if (idCerita && TM.cerita) {
+      (async () => { await TM.cerita.muatKatalog(); const p = TM.cerita.cari(idCerita); if (p && p.jenis === 'jilid') TM.cerita.bukaJilid(p); else TM.cerita.buka(); })();
+      return;
+    }
     if (idHadiah) {
       const h = (katalog.hadiah || []).find(x => x.id === idHadiah);
       if (!h) { TM.pakrt('Stiker hadiah ini belum tersedia. Coba lagi nanti, ya.', { pose: 'pikir' }); return; }
@@ -351,7 +366,8 @@
     const buka = async () => {
       if (!inp.value.trim()) return;
       pesan.textContent = 'Memeriksa kode…';
-      const h = await TM.cobaKode(inp.value, katalog);
+      const h = katalog ? await TM.cobaKode(inp.value, katalog) : { terbuka: [] };
+      if (TM.cerita && !h.galat) { try { h.terbuka = h.terbuka.concat((await TM.cerita.cobaKode(inp.value)).terbuka); } catch (e) {} }
       if (h.galat) pesan.textContent = h.galat;
       else if (h.terbuka.length) { pesan.textContent = '✅ Terbuka: ' + h.terbuka.map(t => t.nama).join(', '); TM.bunyi('menang'); inp.value = ''; setTimeout(() => { tutup(); gambarLobi(); }, 1600); }
       else pesan.textContent = 'Kode tidak cocok, atau semuanya sudah terbuka. Periksa lagi huruf dan angkanya.';
@@ -407,10 +423,10 @@
     pasang.appendChild(el('p', { teks: ios ? 'iPhone/iPad: buka di Safari, ketuk tombol Bagikan (kotak dengan panah), lalu pilih "Tambahkan ke Layar Utama".'
       : 'Android: ketuk menu ⋮ di Chrome, lalu pilih "Tambahkan ke layar utama" atau "Instal aplikasi".' }));
     pasang.appendChild(el('p', { class: 'kecil', teks: 'Setelah dibuka sekali, Taman Main bisa dimainkan tanpa internet.' }));
-    const hapus = el('button', { class: 'btn-dua', gaya: 'font-size:16px', teks: 'Hapus kode, bintang & stiker di HP ini', onclick: () => {
-      const t2 = TM.modal([el('h2', { teks: 'Yakin?' }), el('p', { teks: 'Semua kode, bintang, dan stiker di HP ini akan dihapus. Simpan kartu akses Anda agar bisa memasukkan kode lagi.' }),
+    const hapus = el('button', { class: 'btn-dua', gaya: 'font-size:16px', teks: 'Hapus kode, bintang, stiker & kemajuan cerita di HP ini', onclick: () => {
+      const t2 = TM.modal([el('h2', { teks: 'Yakin?' }), el('p', { teks: 'Semua kode, bintang, stiker, kemajuan cerita, foto warnai, dan rekaman suara di HP ini akan dihapus. Simpan kartu akses Anda agar bisa memasukkan kode lagi.' }),
         el('div', { class: 'baris' }, [el('button', { class: 'btn-dua', teks: 'Batal', onclick: () => t2() }),
-          el('button', { class: 'btn-utama', teks: 'Hapus', onclick: () => { ['kunci', 'kode', 'bintang', 'stiker', 'hadiah'].forEach(TM.simpan.hapus); t2(); tutup(); gambarLobi(); } })])]);
+          el('button', { class: 'btn-utama', teks: 'Hapus', onclick: () => { ['kunci', 'kode', 'bintang', 'stiker', 'hadiah'].concat(TM.cerita ? TM.cerita.semuaKunciSimpan() : []).forEach(TM.simpan.hapus); if (TM.cerita) TM.cerita.idb.kosongkan(); t2(); tutup(); gambarLobi(); } })])]);
     } });
     const tutup = TM.modal([
       el('h2', { teks: '👪 Pojok Orang Tua' }),
@@ -418,6 +434,7 @@
       el('p', { class: 'kecil', teks: 'Kode ada di kartu akses PDF yang Anda terima setelah membeli.' }),
       el('div', { class: 'baris' }, [inp, el('button', { class: 'btn-utama', teks: 'Buka', onclick: buka })]), pesan,
       ...daftar,
+      ...(TM.cerita ? TM.cerita.barisOrtu() : []),
       cetak.length ? el('h3', { teks: 'Lembar cetak' }) : null, ...cetak,
       el('h3', { teks: 'Batas waktu main' }), batas, el('p', { class: 'kecil', teks: sisa() || 'Bila diaktifkan, Pak RT mengajak istirahat saat waktunya habis.' }),
       el('h3', { teks: 'Suara' }), gaya,
@@ -428,7 +445,7 @@
       el('a', { class: 'tautan', href: L.lynk || 'https://lynk.id/kap29', target: '_blank', rel: 'noopener' }, [el('span', { teks: '🛍️' }), el('b', { teks: 'Semua produk little finds by Lia' }), el('span', { class: 'ka', teks: '›' })]),
       el('h3', { teks: 'Pasang di HP' }), pasang,
       el('h3', { teks: 'Aman untuk anak' }),
-      el('p', { teks: 'Tanpa iklan, tanpa login, dan tanpa mengumpulkan data anak. Kode, bintang, dan stiker hanya tersimpan di HP ini.' }),
+      el('p', { teks: 'Tanpa iklan, tanpa login, dan tanpa mengumpulkan data anak. Kode, bintang, stiker, nama si kecil, foto warnai, dan rekaman suara hanya tersimpan di HP ini.' }),
       el('div', { gaya: 'margin-top:10px' }, hapus),
       el('div', { class: 'tengah', gaya: 'margin-top:16px' }, el('button', { class: 'btn-utama', teks: 'Tutup', onclick: () => tutup() }))
     ]);
@@ -447,5 +464,6 @@
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   }
   TM.keLobi = () => gambarLobi();
+  TM.pojokOrtu = sorot => pojokOrtu(sorot);
   document.addEventListener('DOMContentLoaded', mulai);
 })(window.TM);

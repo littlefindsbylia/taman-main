@@ -241,6 +241,7 @@ window.TM = window.TM || {};
       return b64.ke(new Uint8Array(raw));
     } catch (e) { return null; }
   }
+  TM.bukaBungkus = bukaBungkus;   // dipakai Rumah Cerita
   TM.kunciTema = () => TM.simpan.ambil('kunci', {});
   // coba satu kode ke semua tema terkunci → kembalikan daftar tema yang terbuka
   TM.cobaKode = async function (kode, katalog) {
