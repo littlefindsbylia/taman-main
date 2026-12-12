@@ -28,7 +28,11 @@
     g.appendChild(el('div', { class: 'rak' }, 'Pilih lembar'));
     const grid = el('div', { class: 'grid grid-lembar' });
     W.lembar.forEach(lb => grid.appendChild(el('button', { class: 'kartu-lembar', onclick: () => { TM.bunyi('klik'); detail(lb); } }, [kanvasLembar(lb, 300), el('b', { teks: lb.nama })])));
-    if (W.cicip) grid.appendChild(el('button', { class: 'kartu-lembar terkunci', onclick: () => C.terkunci(P, 'Lembar lain masih terkunci') }, [el('div', { class: 'ik-besar', teks: '🔒' }), el('b', { teks: 'Kupu-kupu, Pak RT, Pipit, dan lainnya' }), el('span', { teks: 'di versi lengkap' })]));
+    if (W.cicip) {
+      const kunci = W.kunci || [], judul = kunci.length ? kunci.length + ' lembar lagi' : 'Kupu-kupu, Pak RT, Pipit, dan lainnya';
+      const ket = kunci.length ? kunci.slice(0, 3).join(', ') + ', dan lainnya di versi lengkap' : 'di versi lengkap';
+      grid.appendChild(el('button', { class: 'kartu-lembar terkunci', onclick: () => C.terkunci(P, 'Lembar lain masih terkunci') }, [el('div', { class: 'ik-besar', teks: '🔒' }), el('b', { teks: judul }), el('span', { teks: ket })]));
+    }
     g.appendChild(grid);
     const simpanan = (await C.idb.kunci('warnai')).sort().reverse();
     if (simpanan.length) {

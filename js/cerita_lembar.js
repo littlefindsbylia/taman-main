@@ -240,6 +240,11 @@
       for (let i = 0; i < 7; i++) { const x = bx + ((i * 131 + t * 30) % 800) * s, y = by + ((i * 173) % 900) * s + Math.sin(t * 2 + i) * 12 * s; ctx.globalAlpha = 0.4 + 0.4 * Math.abs(Math.sin(t * 2 + i)); ctx.fillStyle = i % 2 ? '#FFE27A' : '#FFFFFF'; bintang(ctx, x, y, 7 * s); }
     } else if (j === 'rumah') {
       for (let i = 0; i < 6; i++) { const x = bx + ((i * 151) % 800) * s, y = by + ((i * 97) % 400) * s; ctx.globalAlpha = 0.25 + 0.5 * Math.abs(Math.sin(t * 1.5 + i)); ctx.fillStyle = '#FFF7C2'; bintang(ctx, x, y, 8 * s); }
+    } else if (j === 'angkasa') {
+      for (let i = 0; i < 14; i++) { const x = bx + ((i * 157) % 800) * s, y = by + ((i * 241) % 1000) * s; ctx.globalAlpha = 0.2 + 0.6 * Math.abs(Math.sin(t * 1.8 + i * 1.3)); ctx.fillStyle = i % 3 ? '#FFFFFF' : '#FFE27A'; bintang(ctx, x, y, (5 + (i % 3) * 3) * s); }
+      const f = (t * 0.3) % 1, sx = bx + (120 + f * 560) * s, sy = by + (90 + f * 240) * s;   // bintang jatuh
+      ctx.globalAlpha = Math.sin(f * Math.PI) * 0.9; ctx.strokeStyle = '#FFF7C2'; ctx.lineWidth = 5 * s; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - 80 * s, sy - 34 * s); ctx.stroke();
     }
     ctx.restore(); void bw;
   }
