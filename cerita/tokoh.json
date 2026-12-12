@@ -1,6 +1,18 @@
 {
- "v": 1797081285420,
+ "v": 1797114942169,
  "tokoh": {
+  "hero_perempuan": {
+   "biasa": "anak_perempuan_biasa",
+   "senang": "anak_perempuan_senang",
+   "pikir": "anak_perempuan_pikir",
+   "kaget": "anak_perempuan_kaget"
+  },
+  "hero_laki": {
+   "biasa": "anak_laki_biasa",
+   "senang": "anak_laki_senang",
+   "pikir": "anak_laki_pikir",
+   "kaget": "anak_laki_kaget"
+  },
   "pak_rt": {
    "biasa": "pakrt_menghakimi",
    "senang": "pakrt_main",
@@ -10,12 +22,12 @@
    "biasa": "pipit_melambai",
    "senang": "pipit_menang",
    "pikir": "pipit_berpikir",
-   "bingung": "pipit_bingung",
-   "kaget": "pipit_melambai"
+   "kaget": "pipit_melambai",
+   "bingung": "pipit_bingung"
   },
   "dodo": {
    "biasa": "dodo_jempol",
-   "senang": "dodo_jempol",
+   "senang": "dodo_tertawa",
    "kaget": "dodo_kaget",
    "bingung": "dodo_bingung",
    "pikir": "dodo_jempol"
@@ -23,8 +35,8 @@
   "tata": {
    "biasa": "tata_menjelaskan",
    "pikir": "tata_catatan",
-   "senang": "tata_menjelaskan",
    "kaget": "tata_membaca",
+   "senang": "tata_menjelaskan",
    "bingung": "tata_menjelaskan"
   },
   "bu_sigap": {
@@ -32,7 +44,16 @@
    "senang": "busigap_tepuk"
   },
   "mbah_kapan": {
-   "biasa": "mbah_senyum"
+   "biasa": "mbah_senyum",
+   "senang": "mbah_tertawa"
+  },
+  "pak_irit": {
+   "biasa": "pakirit_senyum",
+   "pikir": "pakirit_hitung"
+  },
+  "bu_tagih": {
+   "biasa": "butagih_senyum",
+   "pikir": "butagih_catat"
   }
  }
 }
