@@ -9,13 +9,28 @@
 
   // ---------- katalog ----------
   C.muatKatalog = async function () {
+    const tokoh = C.muatTokoh();
     try {
       const r = await fetch('cerita/katalog.json', { cache: 'no-cache' });
       if (!r.ok) throw new Error(r.status);
       C.katalog = await r.json();
     } catch (e) { if (!C.katalog) C.katalog = null; }
     if (C.katalog) { try { await C.cobaUlang(); } catch (e) {} }
+    await tokoh;
     return C.katalog;
+  };
+  // avatar tokoh dari Pabrik Cerita (pustaka ilustrasi): { pipit: { biasa: 'pipit_melambai', senang: …, pikir: …, kaget: …, bingung: … } }
+  C.TOK = TM.simpan.ambil('cerita_tokoh', {});
+  C.muatTokoh = async function () {
+    try {
+      const r = await fetch('cerita/tokoh.json', { cache: 'no-cache' });
+      if (!r.ok) return;
+      const j = await r.json();
+      C.TOK = (j && j.tokoh) || {}; TM.simpan.taruh('cerita_tokoh', C.TOK);
+      // simpan gambarnya lebih dulu supaya tetap tampil tanpa internet
+      const semua = new Set(); Object.values(C.TOK).forEach(m => Object.values(m).forEach(v => semua.add(v)));
+      semua.forEach(v => { const i = new Image(); i.src = 'cerita/tokoh/' + v + '.webp'; });
+    } catch (e) {}
   };
   C.produk = () => (C.katalog && C.katalog.produk) || [];
   C.cari = id => C.produk().find(p => p.id === id);
@@ -77,7 +92,7 @@
   C.simpanLain = (id, v) => TM.simpan.taruh('cerita_' + id, v);
   // kunci penyimpanan yang dihapus bersama tombol "Hapus" di Pojok Orang Tua
   C.semuaKunciSimpan = () => {
-    const k = ['kunci_cerita', 'kode_cerita', 'cerita_profil', 'cerita_kuis1', 'cerita_hidup1', 'cerita_suara1'];
+    const k = ['kunci_cerita', 'kode_cerita', 'cerita_profil', 'cerita_tokoh', 'cerita_kuis1', 'cerita_hidup1', 'cerita_suara1'];
     try { for (let i = 0; i < localStorage.length; i++) { const n = localStorage.key(i); if (n && n.startsWith('tm_cerita_jilid_')) k.push(n.slice(3)); } } catch (e) {}
     return k;
   };
@@ -85,7 +100,19 @@
   // ---------- gambar & ikon ----------
   // ikon: id gambar Taman Main (huruf kecil) atau satu emoji biasa
   C.ikon = (ik, gaya) => /^[a-z0-9_]+$/.test(ik || '') ? TM.img(TM.gambarEmoji(ik), { class: 'ik-c', gaya: gaya || '' }) : el('span', { class: 'ik-c ik-emoji', gaya: gaya || '', teks: ik || '⭐' });
-  C.potret = id => 'aset/warga/' + id + '.webp';
+  // potret tokoh: pose dari pustaka bila ada (suasana: biasa, senang, pikir, kaget, bingung), kalau tidak gambar lama
+  C.pose = (id, suasana) => { const m = C.TOK && C.TOK[id]; return m ? (m[suasana] || m.biasa || null) : null; };
+  C.adaGambar = id => !!C.pose(id, 'biasa');
+  C.potret = (id, suasana) => { const p = C.pose(id, suasana || 'biasa'); return p ? 'cerita/tokoh/' + p + '.webp' : 'aset/warga/' + id + '.webp'; };
+  // suasana dari kalimat yang diucapkan
+  C.suasana = teks => {
+    const t = String(teks || '');
+    if (/^(hah|eh|astaga|lho|loh|hiii*|aduh|waduh|ups|hiyaa*)\b/i.test(t) || /\?!|!\?/.test(t)) return 'kaget';
+    if (/\b(bingung|kok|hmm+)\b/i.test(t)) return 'bingung';
+    if (/\?/.test(t)) return 'pikir';
+    if (/!|\b(wah|wow|hore+|yey|asyik|hebat|berhasil|terima kasih)\b/i.test(t)) return 'senang';
+    return 'biasa';
+  };
   C.NAMA = { pak_rt: 'Pak RT', pipit: 'Pipit', dodo: 'Dodo', tata: 'Tata', bu_sigap: 'Bu Sigap', mbah_kapan: 'Mbah Kapan', pak_irit: 'Pak Irit', bu_tagih: 'Bu Tagih', narator: '', hero: '' };
   C.namaPenutur = id => id === 'hero' ? C.nama() : (C.NAMA[id] != null ? C.NAMA[id] : id);
 
@@ -115,7 +142,13 @@
       <path d="M90 126q12 12 24 0" fill="none" stroke="${O}" stroke-width="4.5" stroke-linecap="round"/>
     </svg>`;
   };
-  C.hero = (opsi, kelas) => el('div', { class: 'hero ' + (kelas || ''), html: C.heroSvg(opsi) });
+  // si kecil: gambar dari pustaka (anak perempuan / laki-laki) bila sudah ada, kalau tidak SVG
+  C.heroId = opsi => 'hero_' + ((Object.assign(C.profil(), opsi || {})).hero === 'laki' ? 'laki' : 'perempuan');
+  C.heroGambar = (opsi, suasana) => { const p = C.pose(C.heroId(opsi), suasana || 'biasa'); return p ? 'cerita/tokoh/' + p + '.webp' : null; };
+  C.hero = (opsi, kelas, suasana) => {
+    const g = C.heroGambar(opsi, suasana);
+    return g ? el('div', { class: 'hero hero-gbr ' + (kelas || '') }, TM.img(g)) : el('div', { class: 'hero ' + (kelas || ''), html: C.heroSvg(opsi) });
+  };
 
   // ---------- profil (modal) ----------
   C.ubahProfil = function (lanjut) {
@@ -137,7 +170,7 @@
     const tutup = TM.modal([
       el('h2', { class: 'tengah', teks: 'Siapa tokoh utamanya?' }),
       el('p', { class: 'tengah', teks: 'Kamu yang jadi tokoh utama di setiap cerita!' }),
-      pratinjau, pilihHero, el('div', { gaya: 'height:8px' }), pilihBaju, el('div', { gaya: 'height:10px' }), nama,
+      pratinjau, pilihHero, el('div', { gaya: 'height:8px' }), (C.heroGambar({ hero: 'perempuan' }) || C.heroGambar({ hero: 'laki' })) ? null : pilihBaju, el('div', { gaya: 'height:10px' }), nama,
       el('div', { class: 'tengah', gaya: 'margin-top:12px' }, el('button', { class: 'btn-utama', teks: 'Siap!', onclick: simpan }))
     ], { lepas: !!C.profil().nama });
     setTimeout(() => { if (!pf.nama) nama.focus(); }, 120);

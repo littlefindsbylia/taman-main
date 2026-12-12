@@ -262,3 +262,14 @@
   .gelembung-cerita{font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){.latar-gbr,.tokoh,.latar-lukis .ik-c{animation:none !important}}
+/* avatar tokoh dari pustaka ilustrasi (Pabrik Cerita) */
+.hero-gbr img{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block;filter:drop-shadow(0 6px 5px rgba(0,0,0,.18))}
+.hero-gbr.melambai img{animation:goyangHero 2.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes goyangHero{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.tokoh-pose img,.tokoh.hero-gbr img{object-position:center bottom}
+.tokoh.bicara.tokoh-pose img{animation:bicaraPose .5s ease-in-out 2}
+@keyframes bicaraPose{50%{transform:translateY(-4%) scale(1.03)}}
+.kuis-potret.gbr-tokoh{border-radius:24px}
+.kuis-ikon-hasil{width:76%;height:76%;object-fit:contain}
+.kartu-kuis.terkunci{opacity:.72}
+.kuis-untuk{margin:18px 4px 6px;font-family:'Lilita One',sans-serif;color:#fff;font-size:20px;text-shadow:0 2px 0 rgba(0,0,0,.2)}

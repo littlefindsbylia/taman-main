@@ -106,7 +106,10 @@
     const deret = el('div', { class: 'deret-tokoh n' + Math.min(4, (s.tokoh || []).length) });
     const fig = {};
     (s.tokoh || []).slice(0, 4).forEach((t, i) => {
-      const f = t === 'hero' ? el('div', { class: 'tokoh tokoh-hero', html: C.heroSvg() }) : el('div', { class: 'tokoh' }, TM.img(C.potret(t)));
+      const hg = t === 'hero' && C.heroGambar();
+      const f = t === 'hero' && !hg ? el('div', { class: 'tokoh tokoh-hero', html: C.heroSvg() })
+        : el('div', { class: 'tokoh' + (t === 'hero' ? ' tokoh-hero hero-gbr' : '') + (C.TOK && C.TOK[t === 'hero' ? C.heroId() : t] ? ' tokoh-pose' : '') }, TM.img(hg || C.potret(t)));
+      f.dataset.t = t;
       f.style.animationDelay = (i * 0.12) + 's';
       fig[t] = f; deret.appendChild(f);
       f.addEventListener('click', e => { e.stopPropagation(); f.classList.remove('lompat'); void f.offsetWidth; f.classList.add('lompat'); TM.bunyi('pop'); });
@@ -127,11 +130,18 @@
       if (ctx.sesi !== sesi) return;
       if (baris >= dialog.length) return setelahDialog(ctx, s, bawah, gelembung, fig);
       const [penutur, teks] = dialog[baris++];
-      Object.entries(fig).forEach(([t, f]) => f.classList.toggle('bicara', t === penutur));
+      Object.entries(fig).forEach(([t, f]) => { f.classList.toggle('bicara', t === penutur); gantiPose(f, t, t === penutur ? C.suasana(teks) : 'biasa'); });
       if (fig[penutur]) { fig[penutur].classList.remove('lompat'); void fig[penutur].offsetWidth; fig[penutur].classList.add('lompat'); }
       ketik(gelembung, penutur, C.ganti(teks), fig[penutur], deret, lanjutDialog);
     };
     lanjutDialog();
+  }
+
+  // tokoh yang bicara berganti pose sesuai kalimatnya (bila pustaka punya pose itu)
+  function gantiPose(f, t, su) {
+    const img = f.querySelector('img'); if (!img) return;
+    const src = t === 'hero' ? C.heroGambar(null, su) : (C.pose(t, su) ? C.potret(t, su) : null);
+    if (src && !img.src.endsWith(src)) img.src = src;
   }
 
   // gelembung bicara, huruf demi huruf; ketuk untuk menyelesaikan, ketuk lagi untuk lanjut
