@@ -1,7 +1,7 @@
 {
- "versi": 1797076628424,
+ "versi": 1797079287298,
  "dibuat": "2026-12-12",
- "uji": "",
+ "uji": "544f3b28b2",
  "alamat": "https://main.littlefindsbylia.my.id/",
  "tautan": {
   "lynk": "https://lynk.id/kap29"
@@ -19,11 +19,43 @@
     "#FFC98A"
    ],
    "harga": 29000,
-   "beli": "",
+   "beli": "https://lynk.id/kap29/q3oe4p3l46no",
    "cicip": true,
-   "kunci": [],
+   "kunci": [
+    {
+     "s": "c9fqmZdWpKicamuuha8T2w==",
+     "i": "lDRdAu5Ud0FJIU16",
+     "d": "S0PUSA3w0te5RVwNDay7ifaevgbmS4rU9fTTJraUbpA2YsnfWZKrfd1zDALZ6VyU"
+    },
+    {
+     "s": "TM+gbhs5tvGGyiofEocMNQ==",
+     "i": "Pds4MlRwhqn9+kR1",
+     "d": "mSdexMTW78cPh2HUaIJcndQgnID0vx0T7AmE7r4LP8r9M+PVgx36kbQ8CzzPtU8C"
+    }
+   ],
    "jilid": 1,
-   "gambar": []
+   "gambar": [
+    "kos_sore",
+    "dapur",
+    "loteng_gelap",
+    "loteng_terang",
+    "kamar_tata",
+    "teras_mbah",
+    "kebun",
+    "sumur",
+    "bawah_tangga",
+    "lorong",
+    "pasar_malam",
+    "kios_balon",
+    "bianglala",
+    "rumah_cermin",
+    "dermaga",
+    "laut",
+    "pulau",
+    "gua",
+    "ruang_harta",
+    "kos_malam"
+   ]
   },
   {
    "id": "kuis1",
@@ -39,7 +71,18 @@
    "harga": 19000,
    "beli": "",
    "cicip": true,
-   "kunci": []
+   "kunci": [
+    {
+     "s": "LE+lLYX46OT2uBEdEwMkUw==",
+     "i": "z5TlchDTucxxOluW",
+     "d": "UqWBGibEExZ2qpMJTEo85bPpzVLtHUeAoOqSsDKf5cr0nELPowZA0PcjlPqyq3ag"
+    },
+    {
+     "s": "571ms6tR0eLBV5FikPJGaQ==",
+     "i": "5v3EdVq/OttVuEWF",
+     "d": "MFUFH4We2Kpkof0x5BZv7YXIKhmgm1coximU9RrU2yHFb1RQTzfQdjk6anWrlBBQ"
+    }
+   ]
   },
   {
    "id": "hidup1",
@@ -52,10 +95,21 @@
     "#E8574B",
     "#FFC2A8"
    ],
-   "harga": 25000,
+   "harga": 29000,
    "beli": "",
    "cicip": true,
-   "kunci": []
+   "kunci": [
+    {
+     "s": "0FIm+E0MyTHtu7hQ2RiDlQ==",
+     "i": "hg/0wPLNXEMYNG3B",
+     "d": "zgF4PooXHsIcHQIhGHIFpMtvA3ADB6wR62VY2ySlG+HDq3ahnKd5xQudgUtaeylK"
+    },
+    {
+     "s": "O+bZ4IyXZJGfGDtyadbJyw==",
+     "i": "W0LENEy1FavYr8/p",
+     "d": "rsM2t5CcHGB8lKbWS/k12/y7DxI7jOkWagTwLOrwqdPEz8r2hM5n+eYjp4+IekR8"
+    }
+   ]
   },
   {
    "id": "suara1",
@@ -71,7 +125,18 @@
    "harga": 19000,
    "beli": "",
    "cicip": true,
-   "kunci": []
+   "kunci": [
+    {
+     "s": "2DN7SygUm4HGDfyypeEOiQ==",
+     "i": "10idUYMkKaSDpJZG",
+     "d": "2wP4rL0H6mzyviJHTfg/1jT9t6fs/Di0nkMJkepS8hl8CA+/1XQ/iK6yWTaLfV3T"
+    },
+    {
+     "s": "zo29cT81kyPuOrGJkieKbQ==",
+     "i": "Oql3GigmQgyKivxX",
+     "d": "jbSug8GWT+uUi0KfzWLakf+XNQP6G0Wvquqj22rQJDc3yvXPKtWrs/z8901K0SG/"
+    }
+   ]
   }
  ],
  "paket": [
