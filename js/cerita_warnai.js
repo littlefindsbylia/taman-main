@@ -125,7 +125,7 @@
         h.addEventListener('pointermove', gerak); h.addEventListener('pointerup', lepas); h.addEventListener('pointercancel', lepas);
       });
     });
-    foto.addEventListener('load', letak); window.addEventListener('resize', letak); TM.bersihNanti(() => window.removeEventListener('resize', letak));
+    foto.addEventListener('load', letak);
     g.appendChild(wadah);
     g.appendChild(el('div', { class: 'tengah', gaya: 'margin-top:14px' }, el('button', { class: 'btn-utama besar-btn', teks: '✨ Hidupkan gambarku!', onclick: async () => {
       TM.bunyi('naik');
@@ -135,60 +135,105 @@
       t(); hidup(lb, lurus, null);
     } })));
     TM.kerangka(C.bilah(() => detail(lb), 'Atur foto'), g);
+    // daftar pembersih SETELAH kerangka: kerangka menjalankan semua pembersih lama saat layar berganti
+    window.addEventListener('resize', letak); TM.bersihNanti(() => window.removeEventListener('resize', letak));
     tutupRT();
     setTimeout(letak, 50);
   }
 
   // ---------- gambar bergerak ----------
+  const tunjukRT = (teks, pose, lama) => { const r = document.querySelector('.pakrt'); if (r) r.classList.remove('sembunyi'); TM.pakrt(teks, { pose: pose || 'pikir', lama: lama || 5000 }); };
+  // gambar diam (foto yang sudah diluruskan, bidang gambarnya saja) bila animasi gagal
+  function gambarDiam(ctx, lurus) {
+    const s = lurus.width / LH.LW, B = LH.BIDANG, bx = B[0] * s, by = B[1] * s, bw = (B[2] - B[0]) * s, bh = (B[3] - B[1]) * s;
+    const cw = ctx.canvas.width, chh = ctx.canvas.height, k = Math.min(cw / bw, chh / bh);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cw, chh);
+    ctx.drawImage(lurus, bx, by, bw, bh, (cw - bw * k) / 2, (chh - bh * k) / 2, bw * k, bh * k);
+  }
+
   function hidup(lb, lurus, kunciSimpan) {
     berhenti();
-    const siap = LH.siapkan(lurus, lb);
     const g = el('div', { class: 'layar warnai-hidup' });
     const kv = el('canvas', { class: 'kanvas-hidup', width: 800, height: 1000 });
     const ctx = kv.getContext('2d');
-    let mulai = performance.now(), kejut = 0;
+    let siap = null, mulai = performance.now(), kejut = 0, rusak = false;
+    try { siap = LH.siapkan(lurus, lb); } catch (e) { siap = null; console.error('Warnai lalu Hidup: siapkan', e); }
+    const gagalGerak = e => {
+      if (rusak) return; rusak = true; berhenti(); console.error('Warnai lalu Hidup: animasi', e);
+      try { gambarDiam(ctx, lurus); } catch (e2) {}
+      tunjukRT('Ups, gambarnya belum bisa bergerak di HP ini. Gambarmu tetap bisa disimpan, ya.');
+    };
+    const gambar = t => { try { LH.gambarAnimasi(ctx, siap, t); return true; } catch (e) { gagalGerak(e); return false; } };
     const loop = now => {
-      const t = (now - mulai) / 1000;
-      LH.gambarAnimasi(ctx, siap, t + kejut);
+      if (!gambar((now - mulai) / 1000 + kejut)) return;
       animasi = requestAnimationFrame(loop);
     };
-    animasi = requestAnimationFrame(loop);
-    TM.bersihNanti(berhenti);
     kv.addEventListener('click', e => {
       TM.bunyi('pop'); kejut += 0.6;
-      const r = kv.getBoundingClientRect();
-      const b = el('div', { class: 'kilau-ketuk', gaya: `left:${e.clientX - r.left}px;top:${e.clientY - r.top}px`, teks: TM.satu(['✨', '⭐', '💖', '🌟']) });
+      const rb = kv.parentNode.getBoundingClientRect();
+      const b = el('div', { class: 'kilau-ketuk', gaya: `left:${e.clientX - rb.left}px;top:${e.clientY - rb.top}px`, teks: TM.satu(['✨', '⭐', '💖', '🌟']) });
       kv.parentNode.appendChild(b); setTimeout(() => b.remove(), 900);
     });
-    const tombolSimpan = el('button', { class: 'btn-utama', teks: kunciSimpan ? '✅ Ada di galeri' : '💾 Simpan ke galeri', disabled: !!kunciSimpan, onclick: async e => {
-      const tb = e.currentTarget; tb.disabled = true;
-      const blob = await new Promise(ok => lurus.toBlob(ok, 'image/jpeg', 0.88));
-      const k = Date.now().toString(36);
-      const ok = await C.idb.taruh('warnai', k, { lembar: lb.id, foto: blob, kapan: Date.now() });
-      if (ok) { TM.bunyi('koin'); tb.textContent = '✅ Tersimpan'; kunciSimpan = k; } else { tb.disabled = false; TM.pakrt('Penyimpanan HP penuh.', { pose: 'pikir' }); }
-    } });
-    const tombolVideo = el('button', { class: 'btn-dua', teks: '🎬 Jadikan video', onclick: () => rekamVideo(kv, lb) });
-    const aksi = el('div', { class: 'baris aksi-hidup' }, [tombolSimpan, kv.captureStream && C.formatVideo() ? tombolVideo : null,
+    const tombolSimpan = el('button', { class: 'btn-utama', teks: kunciSimpan ? '📲 Simpan ke HP' : '💾 Simpan ke galeri', onclick: e => simpan(e.currentTarget) });
+    async function simpan(tb) {
+      tb.disabled = true;
+      try {
+        if (!kunciSimpan) {
+          const blob = await new Promise(ok => lurus.toBlob(ok, 'image/jpeg', 0.88));
+          if (!blob) throw new Error('foto kosong');
+          const k = Date.now().toString(36);
+          if (!(await C.idb.taruh('warnai', k, { lembar: lb.id, foto: blob, kapan: Date.now() }))) { tb.disabled = false; tunjukRT('Penyimpanan HP penuh. Hapus beberapa gambar lama, ya.'); return; }
+          kunciSimpan = k; TM.bunyi('koin');
+          tunjukRT('Tersimpan di Galeri gambarku! Minta ayah atau bunda menyimpannya juga ke HP.', 'senang', 4000);
+        }
+        tb.textContent = '📲 Simpan ke HP';
+        tb.disabled = false;
+        // juga ke galeri HP (lewat gerbang orang tua): gambar warnaan yang sedang tampil
+        const png = await new Promise(ok => kv.toBlob(ok, 'image/png'));
+        if (png) C.bagikan(png, 'Warnai-lalu-Hidup-' + lb.id + '.png', lb.nama + ' buatan ' + C.nama());
+      } catch (e2) { console.error('Warnai lalu Hidup: simpan', e2); tb.disabled = false; tunjukRT('Gambarnya belum bisa disimpan. Coba sekali lagi, ya.'); }
+    }
+    const tombolVideo = el('button', { class: 'btn-dua', teks: '🎬 Jadikan video', onclick: () => { if (rusak || !siap) { tunjukRT('Gambarnya belum bergerak, jadi videonya belum bisa dibuat. Coba foto ulang, ya.'); return; } rekamVideo(kv, lb); } });
+    const aksi = el('div', { class: 'baris aksi-hidup' }, [tombolSimpan, kv.captureStream && formatVideoKanvas() ? tombolVideo : null,
       kunciSimpan ? el('button', { class: 'btn-dua', teks: '🗑️', title: 'Hapus dari galeri', onclick: () => TM.gerbang(async () => { await C.idb.taruh('warnai', kunciSimpan, null); menu(); }) }) : null]);
     g.appendChild(el('div', { class: 'bingkai-hidup' }, kv));
     g.appendChild(aksi);
     TM.kerangka(C.bilah(menu, lb.nama), g);
+    // animasi dimulai SETELAH kerangka: kerangka menjalankan pembersih lama (termasuk berhenti) saat layar berganti
+    TM.bersihNanti(berhenti);
     tutupRT();
+    if (!siap) { gagalGerak(new Error('lembar tidak bisa disiapkan')); return; }
+    if (gambar(0)) animasi = requestAnimationFrame(loop);
+    if (rusak) return;
     TM.bunyi('menang'); TM.konfeti();
-    setTimeout(() => { const r = document.querySelector('.pakrt'); if (r) r.classList.remove('sembunyi'); TM.pakrt('Wah, ' + lb.nama + ' buatan ' + C.nama() + ' hidup! Ketuk untuk kejutan.', { pose: 'senang', lama: 3500 }); }, 600);
+    setTimeout(() => { if (!rusak) tunjukRT('Wah, ' + lb.nama + ' buatan ' + C.nama() + ' hidup! Ketuk untuk kejutan.', 'senang', 3500); }, 600);
   }
 
+  // rekaman kanvas tanpa suara: pilih format video saja (tanpa codec suara)
+  function formatVideoKanvas() {
+    const daftar = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    return (window.MediaRecorder && MediaRecorder.isTypeSupported && daftar.find(t => MediaRecorder.isTypeSupported(t))) || '';
+  }
+  async function rekamSekali(kv, jenis, detik) {
+    const st = kv.captureStream(30), rek = new MediaRecorder(st, { mimeType: jenis, videoBitsPerSecond: 3000000 }), potong = [];
+    rek.ondataavailable = e => { if (e.data && e.data.size) potong.push(e.data); };
+    const selesai = new Promise(ok => { rek.onstop = ok; rek.onerror = ok; });
+    rek.start(250); await TM.tunggu(detik * 1000);
+    if (rek.state !== 'inactive') rek.stop();
+    await selesai;
+    st.getTracks().forEach(tr => tr.stop());
+    return new Blob(potong, { type: jenis.split(';')[0] });
+  }
   async function rekamVideo(kv, lb) {
-    const jenis = C.formatVideo(); if (!jenis) return;
+    const jenis = formatVideoKanvas(); if (!jenis) { tunjukRT('Video belum bisa dibuat di HP ini.'); return; }
     const t = TM.modal([el('div', { class: 'tengah', gaya: 'font-size:56px' }, '🎬'), el('h2', { class: 'tengah', teks: 'Merekam 8 detik…' }), el('p', { class: 'tengah kecil', teks: 'Biarkan layar menyala, ya.' })], { lepas: false });
     try {
-      const st = kv.captureStream(30), rek = new MediaRecorder(st, { mimeType: jenis, videoBitsPerSecond: 3000000 }), potong = [];
-      rek.ondataavailable = e => { if (e.data && e.data.size) potong.push(e.data); };
-      const selesai = new Promise(ok => rek.onstop = ok);
-      rek.start(250); await TM.tunggu(8000); rek.stop(); await selesai;
+      let pakai = jenis, blob = await rekamSekali(kv, jenis, 8);
+      // sebagian HP gagal merekam mp4: coba webm sekali bila hasilnya kosong
+      if (!blob.size && jenis.includes('mp4') && window.MediaRecorder.isTypeSupported('video/webm')) { pakai = 'video/webm'; blob = await rekamSekali(kv, pakai, 8); }
       t();
-      const blob = new Blob(potong, { type: jenis.split(';')[0] });
-      C.bagikan(blob, 'Warnai-lalu-Hidup-' + lb.id + (jenis.includes('mp4') ? '.mp4' : '.webm'), lb.nama + ' buatan ' + C.nama());
-    } catch (e) { t(); TM.pakrt('Video belum bisa dibuat di HP ini.', { pose: 'pikir' }); }
+      if (!blob.size) { tunjukRT('Videonya kosong. Coba sekali lagi, ya.'); return; }
+      C.bagikan(blob, 'Warnai-lalu-Hidup-' + lb.id + (pakai.includes('mp4') ? '.mp4' : '.webm'), lb.nama + ' buatan ' + C.nama());
+    } catch (e) { t(); console.error('Warnai lalu Hidup: video', e); tunjukRT('Video belum bisa dibuat di HP ini.'); }
   }
 })(window.TM);
